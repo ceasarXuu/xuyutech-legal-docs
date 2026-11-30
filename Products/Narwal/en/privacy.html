@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | Narwal</title>
+  <style>
+    :root { color-scheme: light dark; --ground:#0a0d14; --surface:#151e30; --ink:#eef3fa; --muted:#a9b7cc; --accent:#a9c9ff; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--ground); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:760px; margin:auto; padding:2rem 1.2rem 4rem; overflow-wrap:anywhere; }
+    nav.top { display:flex; gap:1rem; flex-wrap:wrap; font-size:.92rem; margin-bottom:1.6rem; }
+    h1 { font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.1; letter-spacing:-.03em; margin:0 0 .5rem; }
+    h2 { font-size:1.26rem; line-height:1.3; margin:2.1rem 0 .6rem; }
+    h3 { font-size:1.03rem; line-height:1.35; margin:1.4rem 0 .45rem; }
+    p { margin:0; } p + p { margin-top:.8rem; }
+    ul { padding-inline-start:1.25rem; margin:.5rem 0 0; } li + li { margin-top:.4rem; }
+    a { color:var(--accent); }
+    .updated, .operator { color:var(--muted); font-size:.88rem; }
+    .toc { background:var(--surface); padding:1rem 1.2rem; margin:1.3rem 0 0; font-size:.92rem; }
+    .toc ol { margin:0; padding-inline-start:1.2rem; } .toc li + li { margin-top:.25rem; }
+    .toc a { text-decoration:none; } .toc a:hover { text-decoration:underline; }
+    table { width:100%; border-collapse:collapse; margin-top:.8rem; font-size:.91rem; }
+    th, td { text-align:start; vertical-align:top; padding:.55rem .6rem; border-bottom:1px solid rgb(128 128 128 / .3); }
+    th { color:var(--accent); font-weight:700; }
+    .note { margin-top:1rem; padding:.85rem 1rem; border-inline-start:3px solid var(--accent); background:var(--surface); }
+    footer { margin-top:2.6rem; padding-top:1.2rem; border-top:1px solid rgb(128 128 128 / .3); color:var(--muted); font-size:.88rem; }
+    @media (max-width:640px) {
+      table, thead, tbody, tr, th, td { display:block; }
+      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      tr { padding-block:.65rem; border-bottom:1px solid rgb(128 128 128 / .3); }
+      td { padding:.1rem 0; border:0; } td:first-child { font-weight:650; }
+      td:not(:first-child)::before { content:attr(data-label) " · "; color:var(--accent); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="../index.html">Narwal</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="../zh/privacy.html">中文</a></nav>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Version 2.0 · Effective November 30, 2026</p>
+  <p class="operator">Operator: ZhangXu (Chinese name: 张旭; brand name: Xuyu Tech) · Contact: <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a></p>
+  <nav class="toc" aria-label="Contents"><ol><li><a href="#who">1. Who we are and what this policy covers</a></li><li><a href="#data">2. Data we process</a></li><li><a href="#bases">3. Why we process it and our legal bases</a></li><li><a href="#not">4. What we do not do</a></li><li><a href="#flow">5. Where your data goes</a></li><li><a href="#transfers">6. International transfers</a></li><li><a href="#retention">7. How long we keep data</a></li><li><a href="#security">8. Security</a></li><li><a href="#rights">9. Your rights</a></li><li><a href="#children">10. Children</a></li><li><a href="#cookies">11. Cookies and the website</a></li><li><a href="#ai">12. Automated decisions and AI output</a></li><li><a href="#changes">13. Changes to this policy</a></li><li><a href="#contact">14. Contact and complaints</a></li></ol></nav>
+<p>This policy explains what personal data Narwal processes, why, where it goes, how long we keep it, and the rights you have. It is written to apply wherever Narwal is offered, including the European Economic Area, the United Kingdom, Switzerland, the United States, mainland China, Japan, South Korea, Australia, New Zealand, Singapore and Brazil.</p>
+    <section id="who">
+      <h2>1. Who we are and what this policy covers</h2>
+      <p>Narwal is a third-party client for DeepSeek Harness (&ldquo;DSH&rdquo;). It consists of the Narwal app for iPhone and iPad, the Narwal desktop plugin that runs inside your DSH instance, and this website. Narwal is developed and operated by an independent developer based in mainland China. In this policy, &ldquo;Narwal&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; refer to that developer, who is the controller responsible for the processing described here.</p>
+      <p><strong>Privacy contact:</strong> <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a>. Use this address for every request under this policy, including access, deletion, correction and withdrawal of consent. We answer in English or Simplified Chinese.</p>
+      <p>This policy covers Narwal wherever it is used. It does not cover DSH itself, the model providers you configure in DSH, Apple&rsquo;s services, or any other third-party service. Those are covered by their own policies, listed in section 5.</p>
+      <p>Two design facts shape everything below:</p>
+      <ul>
+        <li><strong>Narwal connects your devices to each other.</strong> Your sessions, files, instructions and AI replies travel between your iPhone or iPad and your own Mac. We do not operate a service that stores them.</li>
+        <li><strong>The optional relay forwards end-to-end encrypted traffic.</strong> We cannot decrypt it, and forwarding it does not require us to.</li>
+      </ul>
+      <p>Some features described below &mdash; relay connectivity, remote notifications, Live Activities, widget summaries and paid plans &mdash; are optional, or may not be available in your build, region or version. If a feature is unavailable or you do not enable it, the corresponding processing does not happen. Where a build does not include remote notifications, for example, no push token is ever registered.</p>
+      <div class="note">
+        <p><strong>In short.</strong> We process data to pair your devices and to carry your own traffic between them. We do not require an account, we do not sell personal data, we do not run advertising or analytics trackers, and we cannot read the content that passes through the relay. The sections below are the operative terms; this paragraph is only orientation.</p>
+      </div>
+    </section>
+    <section id="data">
+      <h2>2. Data we process</h2>
+      <h3>2.1 Pairing and connection data</h3>
+      <p>Pairing requires no Narwal account. To identify devices, verify a connection and restore a pairing after a network change, the app and the plugin exchange and store the desktop name, the local network address and port, generated device and pairing identifiers, public keys, and pairing credentials such as tokens or keys. The app keeps pairing credentials in the iOS Keychain. The plugin keeps pairing records on your Mac, and its local administrative log may record device labels, token identifiers and timestamps.</p>
+      <h3>2.2 Session content you handle through Narwal</h3>
+      <p>When you open a session, send an instruction, answer an agent question or preview a file, the app and your paired Mac exchange what that action needs. This may include workspace and session names, your instructions, attachments, AI replies, tool results and the files you ask to preview. This content is processed on your own devices. It passes through our servers only when you use the relay, and then only as ciphertext. The app may cache attachments and previews on your device. DSH stores session history on your Mac, under your configuration.</p>
+      <h3>2.3 Relay service records</h3>
+      <p>If you use the Narwal relay, the service processes the following to admit you, match the two ends of a pairing and account for the allowance:</p>
+      <ul>
+        <li><strong>Source IP address.</strong> Used only in memory, to rate-limit connection attempts. It is discarded within 60 seconds, is not written to the database, and our public entry point disables access logs.</li>
+        <li><strong>One-time invitation records.</strong> The hash of the invitation, its byte allowance, and its expiry. Invitations are valid for at most 30 days.</li>
+        <li><strong>Route and credential records.</strong> A random route identifier, the hash of each role&rsquo;s credential, the credential expiry, and a resume digest. Raw tokens are not stored.</li>
+        <li><strong>Traffic metering.</strong> The number of ciphertext bytes forwarded, counted per route and deducted from the allowance.</li>
+        <li><strong>Connection events.</strong> Timing and direction of connects, disconnects and handovers, held in memory to enforce the one-active-connection-per-role rule.</li>
+      </ul>
+      <p>Our servers never receive pairing keys, session plaintext, workspace paths, file contents or account credentials.</p>
+      <h3>2.4 Notification and Live Activity records</h3>
+      <p>When remote alerts are available and you enable them, the push service processes:</p>
+      <ul>
+        <li><strong>Pairing binding.</strong> A binding identifier and SHA-256 digests derived from the pairing credentials, together with a version number and a revoked flag. These digests cannot be reversed into the credentials.</li>
+        <li><strong>Device token.</strong> The Apple Push Notification service token issued to your installation, so that alerts can be delivered.</li>
+        <li><strong>Delivery records.</strong> An event key, an expiry, a delivery state, and the alert envelope. When you enable detailed previews the envelope holds ciphertext that only your paired devices can decrypt; there is no readable summary on the server.</li>
+        <li><strong>Live Activity records.</strong> An activity identifier, a push-to-start token, the display language, and an expiry of at most 8 hours, plus the limited task status needed to start or update the activity.</li>
+      </ul>
+      <p>Local alerts, widgets and a paired Apple Watch are rendered on your devices from data you already have. They do not add a server-side record.</p>
+      <h3>2.5 Purchases, if paid plans are offered</h3>
+      <p>Paid plans, when offered, are sold through Apple&rsquo;s in-app purchase system. Apple processes payment, billing and refunds; we do not receive your card number or full billing address. We receive a transaction or entitlement identifier, the product purchased, the purchase state, and the country or region associated with the transaction, and we use them to grant, meter and revoke your allowance and to keep the accounting records that tax law requires.</p>
+      <h3>2.6 Website and support messages</h3>
+      <p>This website is served by GitHub Pages, and GitHub processes access data such as IP addresses and request headers under its own policy. We receive aggregate traffic figures if we ask for them, not individual visit logs. When you write to us, we receive your email address, the message and any attachments you choose to send.</p>
+    </section>
+    <section id="bases">
+      <h2>3. Why we process it and our legal bases</h2>
+      <p>We process personal data for the purposes below. For the European Economic Area, the United Kingdom and Switzerland, the table also gives the legal basis under the GDPR or UK GDPR.</p>
+      <table>
+        <thead><tr><th>Purpose</th><th>Data</th><th>Legal basis (EEA/UK)</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Purpose">Pair your devices and carry your own sessions, files and instructions between them</td><td data-label="Data">Pairing data; session content in transit</td><td data-label="Legal basis (EEA/UK)">Performance of a contract, Art. 6(1)(b)</td></tr>
+          <tr><td data-label="Purpose">Forward encrypted traffic through the relay and account for your allowance</td><td data-label="Data">Relay service records</td><td data-label="Legal basis (EEA/UK)">Performance of a contract, Art. 6(1)(b); legitimate interests in preventing abuse and keeping the service available, Art. 6(1)(f)</td></tr>
+          <tr><td data-label="Purpose">Deliver task alerts and Live Activities that you switched on</td><td data-label="Data">Notification records</td><td data-label="Legal basis (EEA/UK)">Consent, Art. 6(1)(a), given when you allow notifications in iOS and in Narwal; you can withdraw it at any time</td></tr>
+          <tr><td data-label="Purpose">Sell and administer paid plans, and meet tax and accounting duties</td><td data-label="Data">Purchase records</td><td data-label="Legal basis (EEA/UK)">Performance of a contract, Art. 6(1)(b); legal obligation, Art. 6(1)(c)</td></tr>
+          <tr><td data-label="Purpose">Keep the service secure, diagnose failures, and enforce our terms</td><td data-label="Data">Connection events, digests, metering, support messages</td><td data-label="Legal basis (EEA/UK)">Legitimate interests, Art. 6(1)(f): operating a service that users can trust; balanced against your rights and never used to profile you</td></tr>
+          <tr><td data-label="Purpose">Answer your requests and establish or defend legal claims</td><td data-label="Data">Support messages and related records</td><td data-label="Legal basis (EEA/UK)">Legitimate interests, Art. 6(1)(f); legal obligation where a specific law applies</td></tr>
+        </tbody>
+      </table>
+      <p>Where we rely on consent, you may withdraw it at any time without affecting processing already carried out. Declining or withdrawing notification consent does not stop Narwal from working: you keep local alerts and local-network connections. Where we rely on legitimate interests, you may object as described in section 9.</p>
+      <p>Outside the EEA and the UK we process data on the same purposes, relying on the corresponding bases in local law: your consent, the performance of our agreement with you, our legitimate interest in operating a secure service, and legal obligations.</p>
+    </section>
+    <section id="not">
+      <h2>4. What we do not do</h2>
+      <ul>
+        <li>We do not require or create a Narwal account, and we do not ask for your name, phone number, postal address or Apple ID.</li>
+        <li>We do not sell personal data, and we do not share it for cross-context behavioural advertising. There is no advertising in Narwal.</li>
+        <li>We do not include third-party analytics, attribution, crash-reporting or advertising SDKs in the app, and we do not use tracking pixels, cookies or external fonts on this website.</li>
+        <li>We do not read your sessions, files, instructions, AI replies, workspace paths or pairing keys. Relay traffic is end-to-end encrypted, and detailed notification previews are sealed for your devices.</li>
+        <li>We do not use your content to train models, and we do not build profiles of you.</li>
+        <li>We do not attempt to identify you from an IP address, and we do not retain IP addresses from relay traffic.</li>
+      </ul>
+    </section>
+    <section id="flow">
+      <h2>5. Where your data goes</h2>
+      <h3>5.1 Your own devices and infrastructure</h3>
+      <p>Most data never leaves equipment you control. Session history, workspaces, logs and backups stay on your Mac. Pairing credentials stay in your Keychain and your plugin configuration. If your Mac belongs to an employer or another organization, that organization&rsquo;s administrators may be able to access the machine and the DSH data on it; in that case the organization, not we, decides how that data is handled.</p>
+      <h3>5.2 Service providers and third parties</h3>
+      <table>
+        <thead><tr><th>Recipient</th><th>What it receives</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Recipient">Apple &mdash; Push Notification service and App Store</td><td data-label="What it receives">Device token, alert metadata and encrypted envelopes; purchase and entitlement records</td><td data-label="Why">Deliver alerts and Live Activities; process purchases and refunds</td></tr>
+          <tr><td data-label="Recipient">Tencent Cloud, mainland China</td><td data-label="What it receives">Relay and push service records described in section 2</td><td data-label="Why">Hosting the relay and push services</td></tr>
+          <tr><td data-label="Recipient">GitHub &mdash; Pages and Issues</td><td data-label="What it receives">Website access data; whatever you post publicly</td><td data-label="Why">Hosting this website and the public issue tracker</td></tr>
+          <tr><td data-label="Recipient">npm registry</td><td data-label="What it receives">Package requests and related network data</td><td data-label="Why">Installing and updating the desktop plugin</td></tr>
+          <tr><td data-label="Recipient">DeepSeek API</td><td data-label="What it receives">The balance request and API key you release for that one call</td><td data-label="Why">Showing your account balance in the app, when you ask for it</td></tr>
+          <tr><td data-label="Recipient">Your model providers</td><td data-label="What it receives">Whatever DSH sends them under your configuration</td><td data-label="Why">Generating AI replies and running tools</td></tr>
+          <tr><td data-label="Recipient">Tailscale, if you configure it</td><td data-label="What it receives">Device and connection metadata for your private network</td><td data-label="Why">Carrying traffic over your Tailscale network</td></tr>
+          <tr><td data-label="Recipient">Microsoft Outlook</td><td data-label="What it receives">Email you send to our privacy address</td><td data-label="Why">Receiving and answering your requests</td></tr>
+        </tbody>
+      </table>
+      <p>Links to the policies of the recipients we can point to: <a href="https://www.apple.com/legal/privacy/">Apple</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> · <a href="https://docs.npmjs.com/policies/privacy">npm</a> · <a href="https://www.deepseek.com/harness/privacy/">DeepSeek Harness</a> · <a href="https://tailscale.com/legal/privacy-policy">Tailscale</a> · <a href="https://privacy.microsoft.com/privacystatement">Microsoft</a>.</p>
+      <h3>5.3 Legal requests and protection</h3>
+      <p>We may disclose data if a law, a valid court order or a binding regulatory demand requires it, or where it is necessary to investigate abuse, protect a person&rsquo;s safety, or establish or defend legal claims. Because the relay holds no content and keeps no IP log, there is very little we could disclose about your sessions. Where we are permitted to do so, we will tell you about a request that concerns you.</p>
+      <h3>5.4 Business changes</h3>
+      <p>If Narwal is transferred to another operator, the records described in section 2 may transfer with it. The new operator remains bound by this policy for data collected before the transfer, and we will post a notice here before any transfer takes effect.</p>
+    </section>
+    <section id="transfers">
+      <h2>6. International transfers</h2>
+      <p>Our relay and push services run on servers in mainland China. Apple, GitHub, npm, Microsoft and the model providers you choose may process data in the United States, the European Union, or other countries. This means data may be transferred to, and processed in, a country other than yours.</p>
+      <p><strong>If you are in the EEA, the UK or Switzerland,</strong> transfers outside that area are made under appropriate safeguards: the European Commission&rsquo;s Standard Contractual Clauses, together with the UK Addendum where the UK GDPR applies, or another lawful transfer mechanism, and additional measures where a transfer risk assessment requires them. You may ask us for a copy of the safeguards we rely on. Where no safeguard is available for a particular optional feature, we do not enable that feature for you rather than transfer without a basis.</p>
+      <p><strong>If you are in mainland China,</strong> some features involve providing personal information abroad &mdash; for example, the device token sent to Apple for remote alerts. For those features we ask for your separate consent under Article 39 of the Personal Information Protection Law, explain the overseas recipient, purpose, categories and method, and complete any security assessment, certification or standard-contract filing that applies before the transfer begins. You can decline and still use Narwal over your local network with local alerts only.</p>
+      <p><strong>If you are elsewhere,</strong> we transfer data only where local law allows it, and we apply the same protections described in this policy regardless of where the data is processed.</p>
+      <div class="note">
+        <p><strong>You can keep data local.</strong> A local-network or Tailscale pairing with local notifications involves no transfer to our servers. That configuration is fully supported, and nothing in this policy pushes you toward the relay.</p>
+      </div>
+    </section>
+    <section id="retention">
+      <h2>7. How long we keep data</h2>
+      <p>We keep data only as long as a purpose in section 3 requires, or as long as the law requires. The periods below are ceilings, not fixed terms: records are usually deleted sooner.</p>
+      <table>
+        <thead><tr><th>Data</th><th>Where</th><th>Retention</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Data">Pairing credentials and device records</td><td data-label="Where">Your Keychain and your Mac</td><td data-label="Retention">Until you revoke the pairing or remove the saved connection; Keychain entries can outlive an app uninstall</td></tr>
+          <tr><td data-label="Data">Plugin administrative log</td><td data-label="Where">Your Mac</td><td data-label="Retention">Until you delete the log or uninstall the plugin</td></tr>
+          <tr><td data-label="Data">Source IP address</td><td data-label="Where">Relay memory only</td><td data-label="Retention">At most 60 seconds; never written to disk</td></tr>
+          <tr><td data-label="Data">Invitation and route records</td><td data-label="Where">Relay database</td><td data-label="Retention">Until the credential or invitation expires, at most 30 days, then purged</td></tr>
+          <tr><td data-label="Data">Traffic metering</td><td data-label="Where">Relay database</td><td data-label="Retention">With the allowance record it belongs to, until it expires</td></tr>
+          <tr><td data-label="Data">Push binding and device token</td><td data-label="Where">Push service</td><td data-label="Retention">Until you revoke the pairing or turn alerts off; the token is then cleared</td></tr>
+          <tr><td data-label="Data">Delivery records and encrypted previews</td><td data-label="Where">Push service</td><td data-label="Retention">Cleared when delivery ends, is cancelled or expires; rows deleted about one day after expiry</td></tr>
+          <tr><td data-label="Data">Live Activity subscriptions</td><td data-label="Where">Push service</td><td data-label="Retention">At most 8 hours, deleted about one day after expiry</td></tr>
+          <tr><td data-label="Data">Revocation record</td><td data-label="Where">Push service</td><td data-label="Retention">Kept without the device token, so an old registration cannot be reactivated</td></tr>
+          <tr><td data-label="Data">Purchase and entitlement records</td><td data-label="Where">Apple; our accounting records</td><td data-label="Retention">As long as tax and consumer-protection law requires</td></tr>
+          <tr><td data-label="Data">Support email</td><td data-label="Where">Mail provider</td><td data-label="Retention">Until the request is resolved, then up to 24 months for related follow-ups</td></tr>
+        </tbody>
+      </table>
+      <p>When a retention period ends we delete or irreversibly anonymise the data. Backup copies expire on the same schedule and are not restored except to recover from a failure, after which the schedule applies again.</p>
+    </section>
+    <section id="security">
+      <h2>8. Security</h2>
+      <p>Narwal is built so that a server compromise exposes as little as possible:</p>
+      <ul>
+        <li><strong>End-to-end encryption.</strong> The app and the plugin authenticate each other with a Noise protocol handshake bound to the pairing&rsquo;s public keys. The relay only ever sees ciphertext, and a relay cannot substitute itself for either endpoint.</li>
+        <li><strong>Digests instead of secrets.</strong> Relay and push records hold hashes of invitations and credentials, not the credentials themselves.</li>
+        <li><strong>Sealed previews.</strong> Remote alert previews are encrypted on the desktop and decrypted on your device; the push service holds no readable summary.</li>
+        <li><strong>Minimal retention.</strong> IP addresses live in memory for at most 60 seconds, access logs are disabled at the public entry point, and delivery records are purged shortly after they expire.</li>
+        <li><strong>Hardened services.</strong> Both services run as unprivileged systemd units with private temporary directories, read-only system access, memory and task limits, and management interfaces bound to a local socket.</li>
+        <li><strong>Device-side storage.</strong> Pairing credentials are kept in the iOS Keychain, marked as usable only on this device and only when unlocked.</li>
+      </ul>
+      <p>No system is perfectly secure. If a breach affects your personal data, we will notify you and the competent authority as the applicable law requires, describing what happened, what data was involved, and what you can do.</p>
+    </section>
+    <section id="rights">
+      <h2>9. Your rights</h2>
+      <p>Depending on where you live you have some or all of the rights below. To exercise any of them, email <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a>. We answer within the period local law sets &mdash; one month under the GDPR and UK GDPR, 45 days under the CCPA/CPRA, and 15 working days under the PIPL &mdash; and we extend only where the law allows and we tell you why.</p>
+      <h3>9.1 European Economic Area, United Kingdom and Switzerland</h3>
+      <p>You have the right to be informed, to access your data and receive a copy, to have inaccurate data corrected, to have data erased, to restrict or object to processing, to data portability, to withdraw consent at any time, and not to be subject to a decision based solely on automated processing. You also have the right to lodge a complaint with a supervisory authority &mdash; in the country where you live, where you work, or where the alleged infringement occurred. Contact details for each authority are listed by the <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">European Data Protection Board</a>; in the UK the authority is the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner&rsquo;s Office</a>.</p>
+      <h3>9.2 California</h3>
+      <p>If you are a California resident, you have the right to know what categories and specific pieces of personal information we collect, use and disclose; to request deletion; to request correction; to opt out of the sale or sharing of personal information; to limit the use of sensitive personal information; and not to be discriminated against for exercising a right. We do not sell or share personal information, we do not use it for cross-context behavioural advertising, and we do not collect sensitive personal information for the purpose of inferring characteristics. The categories we collect, the sources, the purposes and the recipients are set out in sections 2, 3 and 5, which serve as our notice at collection. You, or an agent you authorise in writing, may submit a request to the email address above. We verify requests by confirming control of the pairing or the mailbox involved; we do not ask for more than that. You can also complain to the <a href="https://cppa.ca.gov/">California Privacy Protection Agency</a>.</p>
+      <h3>9.3 Mainland China</h3>
+      <p>Under the Personal Information Protection Law you have the right to know how your information is processed and to decide on that processing, to access and copy your information, to correct or supplement it, to delete it, to withdraw consent, to have your information transferred to a designated handler where the law allows, and to ask us to explain our processing rules. You may also complain to the competent cyberspace administration or another regulator. To protect the information of others, we may ask you to prove your identity and your connection to the data before acting.</p>
+      <h3>9.4 Japan, South Korea, Australia, New Zealand, Singapore and Brazil</h3>
+      <p>We honour the same core rights everywhere: to be told what we hold and why, to obtain a copy, to have errors corrected, to have data deleted, to stop a use you object to, and to withdraw consent. Where local law gives you a specific procedure, you can use it:</p>
+      <ul>
+        <li><strong>Japan.</strong> Disclosure, correction, suspension of use and erasure requests under the Act on the Protection of Personal Information. Complaints may go to the <a href="https://www.ppc.go.jp/en/">Personal Information Protection Commission</a>.</li>
+        <li><strong>South Korea.</strong> Access, correction, deletion and suspension requests under the Personal Information Protection Act. Complaints may go to the <a href="https://www.pipc.go.kr/eng/">Personal Information Protection Commission</a> or the Korea Internet &amp; Security Agency.</li>
+        <li><strong>Australia.</strong> Access and correction under the Privacy Act 1988 and the Australian Privacy Principles. Complaints may go to the <a href="https://www.oaic.gov.au/privacy/privacy-complaints">Office of the Australian Information Commissioner</a> after you raise the matter with us.</li>
+        <li><strong>New Zealand.</strong> Access and correction under the Privacy Act 2020. Complaints may go to the <a href="https://privacy.org.nz/your-rights/making-a-complaint/">Office of the Privacy Commissioner</a>.</li>
+        <li><strong>Singapore.</strong> Access and correction under the Personal Data Protection Act, including withdrawal of consent. Complaints may go to the <a href="https://www.pdpc.gov.sg/">Personal Data Protection Commission</a>.</li>
+        <li><strong>Brazil.</strong> Confirmation, access, correction, anonymisation, portability, deletion and information about sharing under the LGPD. Complaints may go to the <a href="https://www.gov.br/anpd/">National Data Protection Authority</a>.</li>
+      </ul>
+      <p>If you are elsewhere, you may still write to us, and we will apply the rights your law provides. Nothing in this policy limits a right that mandatory local law gives you.</p>
+      <h3>9.5 What we can and cannot do</h3>
+      <p>We can act on everything we hold: relay and push records, purchase records, and your support correspondence. We cannot retrieve, export or delete session history, workspaces, files or plugin logs that live on your Mac &mdash; those are under your control, and we never had a copy. If you ask us to delete a push binding, we will revoke it and clear the device token.</p>
+    </section>
+    <section id="children">
+      <h2>10. Children</h2>
+      <p>Narwal is a developer tool and is not directed to children. You must be at least 16 years old to use it in the European Economic Area and the United Kingdom, and at least 13 elsewhere, or older where local law sets a higher age for consenting to online services. We do not knowingly collect personal data from a child below those ages. If you believe a child has used Narwal, write to us and we will delete the related records.</p>
+    </section>
+    <section id="cookies">
+      <h2>11. Cookies and the website</h2>
+      <p>This website sets no cookies, loads no analytics or advertising scripts, and uses no external fonts or third-party embeds. GitHub Pages serves the files and may process request data as described in section 5. If we ever add measurement, we will describe it here and, where the law requires it, ask for consent first.</p>
+      <p>Because we do not track you across sites, there is no sale or sharing to opt out of, and we do not need to react to &ldquo;Do Not Track&rdquo; or Global Privacy Control signals. We honour them as a matter of course: there is nothing to turn off.</p>
+    </section>
+    <section id="ai">
+      <h2>12. Automated decisions and AI output</h2>
+      <p>We make no automated decision that produces legal or similarly significant effects about you. The AI replies and tool actions you see come from DSH and the model provider you configured, running with the permissions you granted. Those outputs can be wrong, and they are not advice from us. Review generated code, commands and conclusions before you rely on them, and check how your provider handles the content you send.</p>
+    </section>
+    <section id="changes">
+      <h2>13. Changes to this policy</h2>
+      <p>We update this policy when the service, our practices or the law change. The version and effective date at the top always show the current text, and we keep the previous version available in the repository history. If a change materially affects how we process your data or expands what we collect, we will announce it in the app or by email before it takes effect, and where the law requires consent we will ask for it rather than assume it.</p>
+      <p>This policy is published in English and Simplified Chinese. If the two versions differ, the English version controls to the extent the law allows; mandatory rights under your local law are unaffected.</p>
+    </section>
+    <section id="contact">
+      <h2>14. Contact and complaints</h2>
+      <p>Email <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> for any privacy question, request or complaint. We treat a complaint as a priority and will explain what we did about it. If you are not satisfied with our answer, you may complain to the supervisory authority listed for your region in section 9, or bring the matter before a competent court.</p>
+      <p>Public questions can also go to <a href="https://github.com/ceasarXuu/narwal-dsh-remote/issues">GitHub Issues</a>. Do not post personal information, pairing QR codes, keys, session records or unredacted logs there; use the email address for anything private. If we are required to appoint a representative in the EEA, the UK or another jurisdiction, we will publish that representative&rsquo;s contact details in this section before continuing to offer Narwal there.</p>
+      <p>You can also open this policy in the app under Settings &rarr; About.</p>
+    </section>
+  <footer>Narwal · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a></footer>
+</main>
+</body>
+</html>

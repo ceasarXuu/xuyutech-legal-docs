@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>服务条款 | Narwal</title>
+  <style>
+    :root { color-scheme: light dark; --ground:#0a0d14; --surface:#151e30; --ink:#eef3fa; --muted:#a9b7cc; --accent:#a9c9ff; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--ground); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:760px; margin:auto; padding:2rem 1.2rem 4rem; overflow-wrap:anywhere; }
+    nav.top { display:flex; gap:1rem; flex-wrap:wrap; font-size:.92rem; margin-bottom:1.6rem; }
+    h1 { font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.1; letter-spacing:-.03em; margin:0 0 .5rem; }
+    h2 { font-size:1.26rem; line-height:1.3; margin:2.1rem 0 .6rem; }
+    h3 { font-size:1.03rem; line-height:1.35; margin:1.4rem 0 .45rem; }
+    p { margin:0; } p + p { margin-top:.8rem; }
+    ul { padding-inline-start:1.25rem; margin:.5rem 0 0; } li + li { margin-top:.4rem; }
+    a { color:var(--accent); }
+    .updated, .operator { color:var(--muted); font-size:.88rem; }
+    .toc { background:var(--surface); padding:1rem 1.2rem; margin:1.3rem 0 0; font-size:.92rem; }
+    .toc ol { margin:0; padding-inline-start:1.2rem; } .toc li + li { margin-top:.25rem; }
+    .toc a { text-decoration:none; } .toc a:hover { text-decoration:underline; }
+    table { width:100%; border-collapse:collapse; margin-top:.8rem; font-size:.91rem; }
+    th, td { text-align:start; vertical-align:top; padding:.55rem .6rem; border-bottom:1px solid rgb(128 128 128 / .3); }
+    th { color:var(--accent); font-weight:700; }
+    .note { margin-top:1rem; padding:.85rem 1rem; border-inline-start:3px solid var(--accent); background:var(--surface); }
+    footer { margin-top:2.6rem; padding-top:1.2rem; border-top:1px solid rgb(128 128 128 / .3); color:var(--muted); font-size:.88rem; }
+    @media (max-width:640px) {
+      table, thead, tbody, tr, th, td { display:block; }
+      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      tr { padding-block:.65rem; border-bottom:1px solid rgb(128 128 128 / .3); }
+      td { padding:.1rem 0; border:0; } td:first-child { font-weight:650; }
+      td:not(:first-child)::before { content:attr(data-label) " · "; color:var(--accent); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="../index.html">Narwal</a><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a><a href="../en/privacy.html">English</a></nav>
+  <h1>服务条款</h1>
+  <p class="updated">版本 2.0 · 生效日期 2026 年 11 月 30 日</p>
+  <p class="operator">运营者：张旭（ZhangXu；品牌名 Xuyu Tech） · 联系：<a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a></p>
+  <nav class="toc" aria-label="目录"><ol><li><a href="#service">一、服务内容</a></li><li><a href="#eligibility">二、使用资格</a></li><li><a href="#account">三、无需账号；你的设备与凭据</a></li><li><a href="#licence">四、许可与开源</a></li><li><a href="#use">五、可接受使用</a></li><li><a href="#content">六、你的内容</a></li><li><a href="#remote">七、远程指令与 AI 结果</a></li><li><a href="#thirdparty">八、第三方服务与兼容性</a></li><li><a href="#purchases">九、购买、订阅与退款</a></li><li><a href="#availability">十、可用性与变更</a></li><li><a href="#warranty">十一、保证与免责</a></li><li><a href="#liability">十二、责任限制</a></li><li><a href="#indemnity">十三、赔偿</a></li><li><a href="#suspension">十四、中止与终止</a></li><li><a href="#law">十五、适用法律与争议</a></li><li><a href="#changes">十六、条款变更</a></li><li><a href="#general">十七、一般条款</a></li><li><a href="#contact">十八、联系我们</a></li></ol></nav>
+<p>本条款是你与发布 Narwal 的独立开发者之间的协议，适用于 iPhone 与 iPad 上的 Narwal App、Narwal 桌面插件和本网站。使用服务前请先阅读。第十五部分说明协议如何成立，以及你不接受时如何处理。</p>
+    <p>Narwal 如何处理个人信息由<a href="privacy.html">隐私政策</a>单独说明，该政策构成本条款的一部分。</p>
+    <section id="service">
+      <h2>一、服务内容</h2>
+      <p>Narwal 是独立开发的 DeepSeek Harness（以下简称 DSH）第三方客户端。已配对的 iPhone 或 iPad 可通过它查看运行在你自己的 Mac 上的 DSH 实例的会话、发送指令、回答 Agent 提问、接收任务提醒并查看用量信息。可选的中继连接让你在局域网之外继续访问，可选的付费方案提供中继额度。</p>
+      <p>服务依赖你提供的软件与基础设施：保持可访问的 Mac、运行中的 DSH、Narwal 插件、兼容的 App 版本，以及两者之间的网络路径。我们不运营 DSH，不托管你的会话，也无法恢复仅存在于你机器上的会话、工作区或文件。</p>
+      <p><strong>Narwal 与 DeepSeek 无关联，未获其认可或赞助。</strong> DeepSeek Harness、DeepSeek、Apple、Tailscale、GitHub 等名称归各自权利人所有，此处仅用于说明兼容性。</p>
+    </section>
+    <section id="eligibility">
+      <h2>二、使用资格</h2>
+      <p>在欧洲经济区和英国，你需年满 16 周岁；其他地区需年满 13 周岁，或当地法律对在线服务同意年龄有更高要求时从其规定。如你代表组织使用 Narwal，你确认有权代表该组织接受本条款，此时「你」包括该组织。</p>
+      <p>你有责任满足适用于你的要求，包括雇主对远程访问其设备、代码和数据所设的规则，以及你使用 Narwal 时所涉软件和服务的出口管制或制裁限制。如适用法律禁止你获取 Narwal，你不得使用。</p>
+    </section>
+    <section id="account">
+      <h2>三、无需账号；你的设备与凭据</h2>
+      <p>Narwal 不创建账号，你的访问权由设备之间的配对定义。配对二维码、配对链接或凭据可授予对已配对桌面的访问权，请像对待密码一样保管。</p>
+      <p>你对自己配对的设备、其操作系统与 App 的及时更新，以及通过你建立的配对到达 Mac 的每一条指令负责。请只配对你有权使用的设备与 DSH 实例。设备丢失、转售、由他人维修，或你怀疑凭据已泄露时，请在 Mac 的插件设置中撤销配对，并在 App 中移除已保存的连接。</p>
+      <p>我们无法为你找回配对或其凭据，也无法从我们这一侧撤销配对——撤销发生在你的 Mac 上。如你失去对该 Mac 的访问权，该配对随之结束。</p>
+    </section>
+    <section id="licence">
+      <h2>四、许可与开源</h2>
+      <p>公开仓库中的桌面插件源代码依 <a href="https://github.com/ceasarXuu/narwal-dsh-remote/blob/main/LICENSE">MIT 许可证</a>授权给你。该许可证管辖你对代码的权利，包括修改与再分发，就代码本身而言优先于本条款。</p>
+      <p>就 Narwal App，我们授予你一项个人、非排他、不可转让、可撤销的许可，允许你在你拥有或控制的 Apple 设备上安装和使用该 App，但须遵守 App Store 服务条款与 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 标准最终用户许可协议</a>。App 是许可使用而非出售。除适用法律或组件开源许可证明确允许外，你不得复制、反编译、反向工程或制作衍生作品，也不得再分发该 App。</p>
+      <p>你通过 App Store 获取 App 时，确认本条款是你与我们之间的协议而非与 Apple 之间的协议；Apple 无义务为该 App 提供维护或支持；Apple 是本条款的第三方受益人，并可向你执行本条款。App Store 交易本身适用 Apple 自身的条款。</p>
+      <p>本网站及其文字是我们的内容。你可以链接至本站并在注明出处的前提下引用。商标、标识和产品名称归各自权利人所有。</p>
+    </section>
+    <section id="use">
+      <h2>五、可接受使用</h2>
+      <p>你同意不实施下列行为：</p>
+      <ul>
+        <li>访问你无权使用的设备、DSH 实例、工作区或账户，或帮助他人这样做；</li>
+        <li>规避、禁用或干扰访问控制、速率限制、额度、加密或认证；</li>
+        <li>探测、扫描、过载、干扰我们的中继、推送服务、网站或基础设施，或试图未经授权访问上述系统或他人的配对；</li>
+        <li>利用中继传输在你或接收方所在司法辖区违法的内容，或传播恶意软件、实施欺诈、侵犯他人权利；</li>
+        <li>转售、再许可或商业化利用中继或付费额度，但我们以书面明确允许的除外；</li>
+        <li>虚假陈述你的身份或关联关系，或以暗示背书的方式使用 Narwal 的名称或标识；</li>
+        <li>以需要我们在你所在辖区取得我们并不持有的许可、备案或批准的方式使用服务；</li>
+        <li>使用自动化手段大规模创建配对、兑换邀请或消耗额度。</li>
+      </ul>
+      <p>我们可以调查涉嫌违规的行为，并按第十四部分中止或终止访问。由于中继只承载密文，我们检查流量的能力在设计上受到限制：我们依据可观察到的信息行事，例如连接模式、滥用举报和公开行为。</p>
+    </section>
+    <section id="content">
+      <h2>六、你的内容</h2>
+      <p>你保留对自己已有的代码、文件、提示词、附件、消息及其他内容的全部权利。我们不主张对其的所有权；由于会话内容仅在你的设备之间传输，或以密文经过中继，我们也不会获得为自身目的使用这些内容的许可。</p>
+      <p>你有责任确保有权发送、存储和分享相关内容，包括工作区代码、第三方材料、他人的个人信息以及保密资料。如你的内容包含他人个人信息，你负责确定处理这些信息的合法性基础并答复该人的请求；我们不是该关系的当事方。</p>
+      <p>保存在你 Mac 上的内容由你或你的组织存储与备份。我们不持有副本，也无法找回。</p>
+    </section>
+    <section id="remote">
+      <h2>七、远程指令与 AI 结果</h2>
+      <p><strong>从手机发送的指令可能在 Mac 上执行命令、修改或删除文件、调用外部服务、传输数据并产生费用。</strong> 实际执行什么取决于你的 DSH 配置、你启用的模型与工具，以及这些工具拥有的权限。发送指令或确认任务继续前，请核对涉及的设备、工作区和权限范围。</p>
+      <p>桌面上已开始的任务可能在你关闭 App、断开连接或撤销配对后继续运行。结束远程会话不会停止任务。如需停止，请在桌面的 DSH 或能访问该会话的已授权设备上操作，并在那里确认最终状态。</p>
+      <p>AI 结果可能错误、不完整、过时或不安全，工具操作也可能产生不可撤销的影响。Narwal 不审核也不认可生成的代码、命令或结论，它们不构成专业建议。依赖前请先复核，并为不能承受丢失的内容保留备份。</p>
+      <p>模型服务按其自身条款处理你的内容。你有责任选择条款与数据实践适合你所发送内容的服务，并承担其向你收取的费用。</p>
+    </section>
+    <section id="thirdparty">
+      <h2>八、第三方服务与兼容性</h2>
+      <p>Narwal 与我们无法控制的软件协同工作。DSH、iOS、Apple 的推送与购买系统、Tailscale、GitHub、npm 及模型服务各有其条款与可用性。我们不保证它们的未来版本仍与 Narwal 兼容，也不对其行为、不作为、中断或价格变化负责。</p>
+      <p>仓库中发布的兼容性说明描述了我们测试过的版本。文档所述功能可能在你的构建、地区或版本中不存在；随着底层软件演进，功能也可能新增、变更或移除。</p>
+    </section>
+    <section id="purchases">
+      <h2>九、购买、订阅与退款</h2>
+      <p>局域网与 Tailscale 连接免费。当前版本的远程中继通过携带有限额度的邀请提供，付费方案可能在后续推出。</p>
+      <p><strong>提供付费方案时，将通过 Apple 的应用内购买系统销售。</strong> 下列内容适用于付费方案：</p>
+      <ul>
+        <li>价格在你确认购买前以当地货币在 App Store 中显示，并包含适用税费。</li>
+        <li>订阅自动按同一周期续订，除非你在当前周期结束前至少 24 小时取消。Apple 账户在每个续订期结束前 24 小时内扣费。</li>
+        <li>订阅在 Apple 账户设置中管理并取消，而非在 Narwal 中。删除 App 不会取消订阅。</li>
+        <li>中继额度按代你转发的密文字节消耗。未用完的额度不结转到下期，除非产品说明另有约定；已产生的消耗不因取消而返还。</li>
+        <li>退款由 Apple 依 App Store 政策处理。我们无法自行对 App Store 购买退款，但会在能力范围内协助你提交申请。</li>
+        <li>如购买失败、被撤销或被退款，相应额度可能被减少或收回。</li>
+      </ul>
+      <p>如我们变更订阅价格或所含内容，会按适用法律与 Apple 规则要求提前通知，你可在变更生效前取消。</p>
+    </section>
+    <section id="availability">
+      <h2>十、可用性与变更</h2>
+      <p>我们力求保持中继与推送服务可用，但按现状提供，不承诺不中断。维护、容量限制、上游故障、网络状况和安全事件都可能造成中断。局域网连接仅取决于你自己的设备与网络。</p>
+      <p>在有正当理由时，我们可能修改、弃用或停止某项功能，包括免费或测试功能：安全、法律要求、上游变化、成本或使用量过低。如停止你已付费的功能，我们会在法律要求时提供按比例退款或等效替代方案。对实质影响付费使用的停止，我们会提前合理通知。</p>
+      <p>我们可能设定并执行技术限制——连接数、吞吐量、额度、留存期限——以确保服务对所有人可用。当前限制在仓库中说明，并可能随容量变化调整。</p>
+    </section>
+    <section id="warranty">
+      <h2>十一、保证与免责</h2>
+      <p>在法律允许的范围内，服务按「现状」和「现有可用」提供，不作任何明示、默示或法定的保证，包括对适销性、特定用途适用性、权利完整性、准确性及不侵权的默示保证。我们不保证服务无错误、能抵御所有攻击，或任何缺陷都会得到修复。</p>
+      <p><strong>本条款不排除或限制强制性法律赋予你且不得合法排除的保证、权利或救济。</strong> 这包括欧洲经济区和英国消费者在货物销售及数字内容与服务提供中的法定符合性权利，以及澳大利亚和新西兰消费者依《澳大利亚消费者法》和《1993 年消费者保证法》享有的消费者保证。在澳大利亚，我们的商品与服务附带不可排除的保证；保证适用且失败不构成重大失败时，你可以要求补救服务或就价值减损获得赔偿。</p>
+    </section>
+    <section id="liability">
+      <h2>十二、责任限制</h2>
+      <p>在法律允许的范围内，对于因使用 Narwal 引起或与之相关的间接、附带、特殊、后果性、惩戒性或惩罚性损害，以及利润、收入、业务、数据、代码损失、文件损坏、部署失败或替代服务成本，我们不承担责任，即使我们已被告知此类损害可能发生。</p>
+      <p>在法律允许的范围内，我们对任何十二个月内与服务相关的全部索赔的累计责任，以（a）你在该期间为服务向我们支付的金额，与（b）人民币 100 元（或等值货币）中的较高者为限。</p>
+      <p>我们不免除或限制因过失导致的人身伤亡责任、欺诈或欺诈性虚假陈述责任、重大过失或故意不当行为的责任，以及任何不得合法排除或限制的责任。本条款不限制你的法定消费者权利，包括就消费者保证未获履行获得救济的权利。</p>
+      <p>你对所发送指令的后果，以及你自己 Mac 的配置与权限负责。由于我们无法读取你的内容，也不控制你的 DSH 工具，我们不对这些工具在你要求运行时所做的操作负责。</p>
+    </section>
+    <section id="indemnity">
+      <h2>十三、赔偿</h2>
+      <p>在法律允许的范围内，你同意就因你的内容、你的指令、你违反本条款，或你未经授权访问设备或账户而引起的第三方索赔、损失及合理费用（含律师费）向我们作出赔偿。因我们自身违约、过失或故意不当行为导致的索赔不适用本款；对消费者，在当地法律禁止的范围内不适用本款。</p>
+    </section>
+    <section id="suspension">
+      <h2>十四、中止与终止</h2>
+      <p>你可以随时停止使用 Narwal；第十五部分说明如何终止协议。在 App 中移除连接会清除该设备保存的配对，在插件中撤销配对会收回对应的桌面访问权限。终止协议不会取消你通过 Apple 购买的订阅——请在 Apple 账户设置中取消。</p>
+      <p>如你实质性违反本条款、法律要求我们这样做、你的使用威胁服务或他人安全与可用性，或我们停止服务，我们可以中止或终止你对中继或推送服务的访问。在情况允许且法律不禁止时，我们会通知并给予合理补救机会。如我们因非你违约的原因而终止，我们会退还覆盖未使用期间的预付款。</p>
+      <p>依其性质应在终止后继续有效的条款——包括内容所有权、免责、责任限制、赔偿与适用法律——在终止后继续有效。</p>
+    </section>
+    <section id="law">
+      <h2>十五、适用法律与争议</h2>
+      <p>本条款适用中国内地法律，不适用冲突法规则。开发者在中国内地的住所地有管辖权的法院对争议具有非排他管辖权；如法律赋予你该权利，你也可以在自己居住国的法院提起诉讼。</p>
+      <p><strong>本法律选择不排除你居住国强制性规则的保护。</strong> 如你是居住在欧洲经济区、英国、瑞士、澳大利亚、新西兰、日本、韩国、新加坡、巴西或其他其法律赋予消费者强制性本地管辖或强制性本地消费者保护的司法辖区的消费者，你保留这些保护，并可在当地法院提起诉讼。特别是，欧洲经济区的消费者可在其居住地法院提起诉讼，依英国 GDPR 或 GDPR 提出的主张可在消费者居住地提出。</p>
+      <p>提起诉讼前，请先按第十八部分的地址写信给我们：绝大多数分歧通过这种方式解决得更快。如你在欧洲经济区，在存在相应机构时也可使用消费者争议解决机制；数据保护事项向监管机构投诉的权利不受影响。</p>
+      <p><strong>如你不接受本条款，请勿使用服务。</strong> 你通过安装 App、安装插件，或使用中继、推送服务即表示接受。如你已开始使用服务但不接受修订后的版本，请停止使用，并在修订生效前取消订阅。</p>
+    </section>
+    <section id="changes">
+      <h2>十六、条款变更</h2>
+      <p>服务、法律或我们的实践变化时，我们可能修订本条款。页面顶部的版本与生效日期标识当前文本，旧版本保留在仓库历史中。对实质影响你权利或义务的变更，我们会在生效前至少 30 天通过 App、本站或邮件通知，除非法律或安全紧急情况要求更短期限。如你不接受变更，可在生效前停止使用服务；生效日期后继续使用即表示接受修订后的条款。</p>
+      <p>本条款以英文和简体中文发布。两种文本不一致时，在法律允许范围内以英文版为准；你依当地法律享有的强制性权利不受影响。</p>
+    </section>
+    <section id="general">
+      <h2>十七、一般条款</h2>
+      <p><strong>完整协议。</strong> 本条款与隐私政策构成我们就服务达成的完整协议，并取代此前就同一事项的任何陈述或谅解。</p>
+      <p><strong>可分割性。</strong> 如某条款被认定无效或不可执行，将在必要的最小范围内被限制或删除，其余条款继续有效。</p>
+      <p><strong>不放弃。</strong> 我们某次未执行某条款，不构成对该条款日后执行的放弃。</p>
+      <p><strong>转让。</strong> 未经我们书面同意，你不得转让本条款。我们可以将本条款转让给 Narwal 的承继运营者，并按隐私政策所述发出通知。</p>
+      <p><strong>不可抗力。</strong> 任何一方不对因超出其合理控制的事件导致的未能履行承担责任，包括网络或托管中断、自然事件、战争、内乱或政府行为。</p>
+      <p><strong>语言。</strong> 在法律允许范围内以英文版为准；其他语言译文仅为便利提供。</p>
+      <p><strong>第三方受益人。</strong> 就通过 App Store 获取的 App，Apple 是本条款的第三方受益人，并可向你执行本条款。除当地法律另有规定外，其他非当事方不享有本条款项下权利。</p>
+    </section>
+    <section id="contact">
+      <h2>十八、联系我们</h2>
+      <p>有关本条款的问题、违约通知及法律函件请发送至 <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a>。一般问题也可在公开的 <a href="https://github.com/ceasarXuu/narwal-dsh-remote/issues">GitHub Issues</a> 提出；请勿公开发布个人信息、凭据、会话记录或未脱敏日志。</p>
+      <p>Narwal 由一名位于中国内地的独立开发者发布，该开发者是本协议的当事方。你也可以在 App 的「设置 → 关于」中打开本条款。</p>
+    </section>
+  <footer>Narwal · <a href="privacy.html">隐私政策</a> · <a href="terms.html">服务条款</a> · <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a></footer>
+</main>
+</body>
+</html>
