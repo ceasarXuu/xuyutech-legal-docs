@@ -1,6 +1,6 @@
 # Doumen Privacy Policy (iOS/iPadOS)
 
-Last Updated: November 13, 2026
+Last Updated: December 10, 2026
 Operator: ZhangXu (Chinese name: 张旭; brand name: Xuyu Tech)
 Contact: xuyutechnologies@outlook.com
 
@@ -8,7 +8,7 @@ Doumen is a local-first bead pattern maker and editor. This policy applies to Do
 
 ## 1. On-Device Processing
 
-Doumen does not require registration or login. Images you import, patterns you create, project names, edits, inventory and making progress, export settings, and language and appearance preferences are stored on your device by default.
+Doumen does not require registration or login for its core local features. You can use all core on-device tools—importing images, generating and recognizing patterns, editing grids, managing inventory and making progress, exporting files, local backups, and optional iCloud sync on iOS/iPadOS—without signing in. If you do not sign in, Doumen does not collect any of the optional Doumen Account information described below. Images you import, patterns you create, project names, edits, inventory and making progress, export settings, and language and appearance preferences are stored on your device by default.
 
 Image cropping, color sampling, OCR-assisted import, and background cleanup are performed on your device. Diagnostic records remain local by default; you can choose to send diagnostics through Report a Problem in the app or separately email materials to support.
 
@@ -34,13 +34,47 @@ Seven-day failure summaries may include fixed failure and error codes, necessary
 
 Reports still upload only when you tap Send and are used only for restricted internal troubleshooting. Server rules remain unchanged: reports are retained for seven days after server receipt, become unavailable to internal readers on expiry, and are removed by scheduled cleanup. The local and server retention periods start separately, so the server retention period may end nearly fourteen days after the original failure. Only a minimal used-report-code marker is kept long term to prevent an old code from referring to another report.
 
-## 2. Optional iCloud Sync on iOS/iPadOS
+## 2. Optional Doumen Account and Logged-In Device Management
+
+Doumen offers an optional account sign-in and automatic registration feature. Only when you actively open the sign-in flow, review and agree to the Terms of Service and this Privacy Policy, and sign in or register using an email verification code does Doumen transmit and process the following information through the Doumen account service:
+
+### Account Identity, Profile, and Daily Check-In Information
+
+- **Email address**: Used to send 6-digit one-time verification codes for sign-in, automatic registration, and account deletion confirmation, to authenticate your account, and to display your masked or read-only bound email in Account Management. Verification codes expire after 5 minutes and are used only for that verification.
+- **Account identifiers**: A system-generated internal account ID and a cryptographically random, non-sequential public Account ID (`DM-XXXX-XXXX`, excluding ambiguous characters). Your public Account ID is shown read-only in Account Management with one-tap copy solely to help support troubleshoot issues with you; it cannot be used to look up other users publicly.
+- **Nickname**: A randomly numbered default nickname generated upon registration in your app language (such as `Doumen-XXXXX`) and any nickname you edit and save (2–20 characters) for in-app profile display. The server performs basic safety and anti-impersonation validation on nicknames.
+- **Built-in pixel avatar ID**: The identifier of the character avatar you select from Doumen's official built-in pixel avatar set. Doumen does not support uploading photos from your photo library as an avatar and does not request photo-library permission for avatars.
+- **Commemorative badge status**: For eligible early accounts created during the inaugural window (the first 10,000 registered accounts), the server automatically records the unlocked status and grant timestamp of the "Founding Beader" commemorative badge for display on your account card and badge details sheet. The internal counter used to determine eligibility stays strictly server-side and is never returned or displayed publicly.
+- **Daily check-in and Bead jar records**: When you actively tap Check In, the server records your check-in date (UTC+8), consecutive check-in streak, Bead count earned, and jar color-mix entries solely to display and sync your Bead balance, historical jars, and check-in history inside the app.
+- **Necessary network information**: When your device requests a verification code, signs in, or manages your account, the account service receives the network request's IP address solely for transport, rate limiting, and anti-abuse protection.
+
+This information is used solely for account authentication, profile and check-in display, support troubleshooting, and account security. The optional account feature in v1.6.0 does **not** upload your local patterns, source images, making progress, or inventory to Doumen account servers.
+
+### Logged-In Device Information and Concurrency Management
+
+To secure your account and enforce your account's applicable concurrent sign-in device limit (default: 1 device), the account service records the following necessary information for each signed-in device:
+
+- **Device model or name** (falling back to a generic platform name if the OS restricts custom device names);
+- **Operating system platform and version** (iOS or Android and OS version);
+- **Irreversible keyed hash of an anonymous per-install identifier**: Used solely to recognize repeat sign-ins on the same app installation and rotate sessions in place; Doumen does not collect IMEI, MAC addresses, or cross-app advertising identifiers for account login;
+- **Hashed session token, session status, and last active timestamp**: The server stores only an irreversible cryptographic hash of your session token and never stores plaintext tokens. Your device stores its session token in system secure storage (iOS Data Protection Keychain) and keeps a local profile and Bead display cache so the app opens without blocking offline.
+
+You can view your active devices and sign out other devices at any time under Account Management → Logged-In Devices. If you reach the device limit and confirm replacing an older device on a new device—or if a limit change reduces the limit—signed-out devices automatically revert to guest mode on their next online refresh without deleting any local patterns on those devices.
+
+### Retention and In-App Self-Service Account Deletion
+
+- **Active sessions and temporary security records**: Each device session has a 30-day rolling expiration (refreshed during active use). Signed-out, revoked, or expired device records are retained on the server for up to 30 days solely so a signed-out device can display a one-time notice on its next online refresh, after which scheduled cleanup removes them. One-time verification challenges and over-limit replacement tickets expire within minutes and are scrubbed and cleaned up automatically.
+- **Self-service in-app deletion**: You can permanently delete your account at any time in the app via Me → Account Management → Delete Account by reviewing the deletion consequences, confirming awareness, and completing a second 6-digit email verification code check.
+- **Immediate erasure and local data preservation**: Upon verified deletion, the Doumen account service **immediately and permanently deletes** your cloud account identity (email address and internal/public account IDs), nickname, built-in avatar selection, commemorative badge status, all daily check-in and Bead jar records, and all associated device session and pending verification records. Deleting your account does **not** delete, hide, or alter any patterns, making progress, folders, or inventory saved locally on your device; local data remains under your control.
+- **Retired public Account ID tombstone**: To ensure a deleted account's public Account ID (`DM-XXXX-XXXX`) is never reissued to another user, the server retains only a minimal, irreversible cryptographic hash of the retired public Account ID and its retirement timestamp, without plaintext IDs, email addresses, or other personal profile data. Routine encrypted database backups expire on their standard rotation schedule and are not used to restore deleted accounts.
+
+## 3. Optional iCloud Sync on iOS/iPadOS
 
 If you enable iCloud sync on iOS/iPadOS, project files, source assets, and sync metadata are stored in your iCloud account through Apple services. Doumen does not operate a separate project-sync server and does not receive your iCloud project content through this feature.
 
 After sync is disabled, the current device stops syncing. Data already stored in iCloud remains under your control through Doumen, device settings, or iCloud. Apple processes this data under its terms and privacy policy.
 
-## 3. Analytics
+## 4. Analytics
 
 Doumen enables Umeng (U-App) mobile analytics only after you agree. If you decline, Doumen exits and you can open it again to choose.
 
@@ -65,7 +99,7 @@ Doumen does not upload your imported images, pattern content, project files, pro
 
 We require third parties to protect your information in accordance with this policy and applicable law.
 
-## 4. Extracting Images from Share Links
+## 5. Extracting Images from Share Links
 
 When you choose to extract images from a share link, Doumen requests the linked content and downloads images directly from the source platform and its image services. Those services receive the link information needed for the request (which may include a share token), your IP address, and network information such as request headers, and process it under their own rules. Doumen does not relay these requests through developer-operated servers; pattern recognition and editing remain on device. Saving images to Photos depends on your selection and system permission.
 
@@ -73,7 +107,7 @@ When you choose to extract images from a share link, Doumen requests the linked 
 
 Versions of Doumen that support announcements request them from the announcement service, for example when refreshing on the home screen or returning to the foreground. The request includes the app version, release channel, operating system version, and device model; the server also receives the IP address needed for the network request.
 
-## 5. System Permissions
+## 6. System Permissions
 
 Doumen uses the following system features only when required for the related function:
 
@@ -82,9 +116,11 @@ Doumen uses the following system features only when required for the related fun
 - File and sharing features: import, save, or share files; and
 - iCloud (iOS/iPadOS only): sync projects after you enable sync.
 
-## 6. Retention, Deletion, and Your Rights
+## 7. Retention, Deletion, and Your Rights
 
 You manage local projects on your device; diagnostic records and submitted reports follow the windows and retention periods above. Uninstalling Doumen usually removes data in the app sandbox. Content saved to Photos, Files, iCloud on iOS/iPadOS, or shared with others must be managed or deleted in those locations.
+
+If you sign in to an optional Doumen Account, you can view or update your nickname and built-in avatar, manage logged-in devices, sign out, or permanently delete your account directly in Account Management. Retention periods and deletion effects for account data are described in Section 2 ("Optional Doumen Account and Logged-In Device Management") above.
 
 Support email is retained only as needed to respond, maintain necessary records, or meet legal obligations.
 
@@ -96,7 +132,7 @@ If a user is under 14, their parent or other guardian should read this policy wi
 
 Doumen does not request a date of birth or age and does not use age identification, age gates, or profiling of minors.
 
-## 7. Policy Updates and Contact
+## 8. Policy Updates and Contact
 
 If our information practices change materially, we will update this policy and seek consent again where required by law.
 

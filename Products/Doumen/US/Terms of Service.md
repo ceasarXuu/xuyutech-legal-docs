@@ -1,6 +1,6 @@
 # Doumen Terms of Service (iOS/iPadOS)
 
-Last Updated: November 13, 2026
+Last Updated: December 10, 2026
 Developer: ZhangXu (Chinese name: 张旭; brand name: Xuyu Tech)
 Contact Email: xuyutechnologies@outlook.com
 
@@ -19,7 +19,7 @@ Doumen provides features to:
 - Export pattern sheets and usage information as PNG, PDF, or other supported formats.
 - On iOS/iPadOS, optionally sync project data through Apple iCloud when the iCloud sync setting is enabled.
 
-Doumen does not provide Xuyu Tech accounts, community publishing, online asset libraries, or bead purchasing services.
+Doumen provides an optional Doumen Account service (core local features do not require signing in). Doumen does not provide community publishing, online asset libraries, or bead purchasing services.
 
 Minors should use Doumen under the guidance of a parent or guardian.
 
@@ -33,13 +33,43 @@ Only import images you own or have permission to use, and comply with the source
 
 If you enable iCloud sync, you are responsible for using the intended Apple ID, reviewing account-change prompts, resolving conflicts carefully, and understanding that Apple iCloud availability and retention are governed by Apple's own services.
 
-## 3. Color Charts, Recognition, and Usage Counts
+## 3. Doumen Accounts and Multi-Device Sign-In Rules
+
+### 1. Email Verification Sign-In, Automatic Registration, and Supported Domains
+
+- A Doumen Account is optional; you may use all core local features of Doumen without signing in.
+- Doumen Accounts use a passwordless, unified 6-digit email verification code (OTP) flow: an existing email signs in to its account directly, while an unregistered email within the supported personal email domains automatically creates a Doumen Account upon verification.
+- New account registration currently supports 10 major consumer email domains (case-insensitive exact domain match; subdomains, corporate domains, disposable domains, and relay domains are not supported): `qq.com`, `163.com`, `126.com`, `yeah.net`, `139.com`, `189.cn`, `gmail.com`, `outlook.com`, `hotmail.com`, and `icloud.com`.
+- Verification codes remain valid for 5 minutes with a 60-second resend cooldown and become invalid after 5 failed attempts or when a new code is requested. You must use an email address you lawfully own and keep access to your inbox and signed-in devices secure. Self-service email address changes are not currently supported.
+
+### 2. Nickname Conduct, Built-In Avatars, Commemorative Badges, and Beads
+
+- Accounts use official built-in pixel character avatars only; custom photo uploads are not supported.
+- A randomly numbered default nickname is assigned upon registration and may be updated at any time (2–20 characters, non-blank; duplicate nicknames are allowed).
+- Your nickname must not contain content that is unlawful, obscene, abusive, harassing, violent, infringing on third-party rights (including copyright, trademark, likeness, or reputation), or that impersonates Doumen official staff, customer support, or system administrators. Doumen may block, reject, or reset non-compliant nicknames.
+- Early commemorative badges (such as the "Founding Beader" badge granted to eligible early accounts) and daily check-in "Beads" are non-transferable in-app account records with no monetary value and may not be traded or redeemed for cash.
+
+### 3. Concurrent Device Limits and Over-Limit Replacement
+
+- Concurrent signed-in devices per Doumen Account are governed by your account's applicable device limit (default: 1 device).
+- If you verify a new device when your account has already reached its device limit, you may review your active devices on the confirmation screen and choose existing device(s) to sign out in order to complete sign-in on the new device.
+- You may also view active devices and remotely sign out other devices at any time under Account Management → Logged-In Devices.
+- When a device is signed out remotely, replaced by a new device, or signed out due to a limit change, it reverts safely to local guest mode without deleting or blocking any local patterns, making progress, or inventory saved on that device.
+
+### 4. Irreversible Account Deletion, Local Data Retention, and Re-Registration
+
+- You may permanently delete your Doumen Account in the app at any time via Me → Account Management → Delete Account. Deletion takes effect **immediately and irreversibly** after you review the deletion consequences, confirm awareness, and verify a second 6-digit email code sent to your bound email address.
+- Upon deletion, your cloud account identity, nickname, avatar selection, public Account ID (`DM-XXXX-XXXX`), commemorative badge status, daily check-in and Bead jar records, and all active device sessions are permanently erased and cannot be recovered.
+- Deleting your account does **not** delete any patterns, making progress, folders, or inventory stored locally on your device; those local files remain under your control in guest mode.
+- A deleted account's public Account ID (`DM-XXXX-XXXX`) is permanently retired and will never be reused. After deletion, you may register again with the same email address via verification code, which will be treated as a **brand-new account** with a new account ID and default profile, carrying over no prior data, badges, or entitlements.
+
+## 4. Color Charts, Recognition, and Usage Counts
 
 Color matching, color names, color IDs, OCR/import recognition, crop detection, background cleanup, inventory estimates, making progress, and bead usage counts in Doumen are provided as crafting aids. Display differences, image quality, sampling algorithms, OCR errors, bead batches, lighting conditions, and manual edits may affect results. Doumen does not guarantee exact color reproduction, exact pattern recognition, exact background removal, or exact material quantities.
 
 Before purchasing materials or producing a final craft project, you should verify the result against your actual bead brand, batch, and personal requirements.
 
-## 4. Intellectual Property
+## 5. Intellectual Property
 
 The Doumen app, interface, documentation, code, branding, and related designs are owned by the developer or their respective rights holders.
 
@@ -47,7 +77,7 @@ You retain rights to images you import and projects you create. Doumen does not 
 
 Unless authorized, you may not copy, modify, reverse engineer, rent, sell, or otherwise misuse the Doumen app or related content.
 
-## 5. Prohibited Conduct
+## 6. Prohibited Conduct
 
 You may not:
 
@@ -56,23 +86,23 @@ You may not:
 - Use Doumen to violate third-party copyrights, trademarks, publicity rights, or privacy rights.
 - Mislead others into believing that Doumen has an official partnership with a bead brand, platform, or rights holder.
 
-## 6. Disclaimer
+## 7. Disclaimer
 
 Doumen is provided on an "as is" and "as available" basis. We work to improve stability, accuracy, and usability, but we do not guarantee that the app will always be error-free, uninterrupted, fully meet every user expectation, or be suitable for every crafting scenario.
 
 To the maximum extent permitted by law, the developer is not liable for indirect losses, wasted materials, failed craft projects, data loss, iCloud sync conflicts, Apple service outages, or other consequential damages arising from the use of, or inability to use, Doumen.
 
-## 7. Changes and Termination
+## 8. Changes and Termination
 
 We may update Doumen features and these Terms of Service due to product development, legal requirements, or platform rules. Material changes will be communicated in an appropriate place.
 
 You may stop using Doumen at any time and uninstall the app from your device.
 
-## 8. Governing Law
+## 9. Governing Law
 
 To the extent permitted by law, these Terms are governed by the laws of the developer's principal place of business or residence. Mandatory consumer protection rules and platform rules apply where required.
 
-## 9. Contact Us
+## 10. Contact Us
 
 If you have questions about these Terms, contact us at:
 

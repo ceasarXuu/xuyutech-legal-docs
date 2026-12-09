@@ -284,13 +284,13 @@
       <div class="section-head">
         <div>
           <h2>Privacy Policy (iOS/iPadOS)</h2>
-          <p class="section-subtitle">Last Updated: November 13, 2026</p>
+          <p class="section-subtitle">Last Updated: December 10, 2026</p>
         </div>
       </div>
       <div class="policy-body">
         <article class="policy-block">
           <h3>1. On-Device Processing</h3>
-          <p>This policy applies to Doumen for iOS/iPadOS, which is operated by the individual developer ZhangXu (Chinese name: 张旭; brand name: Xuyu Tech) and does not require registration or login. For the Android version, see the <a href="https://doumen.work/en/android/privacy/">Android Privacy Policy</a>.</p>
+          <p>This policy applies to Doumen for iOS/iPadOS, which is operated by the individual developer ZhangXu (Chinese name: 张旭; brand name: Xuyu Tech). Doumen does not require registration or login for its core local features; if you do not sign in, Doumen does not collect any optional Doumen Account information described below. For the Android version, see the <a href="https://doumen.work/en/android/privacy/">Android Privacy Policy</a>.</p>
           <p>Images you import, patterns you create, project names, edits, inventory and making progress, export settings, and language and appearance preferences are stored on your device by default. Image cropping, color sampling, OCR-assisted import, and background cleanup are also performed on your device.</p>
           <p>Diagnostic records remain local by default; you can choose to send diagnostics through Report a Problem in the app or separately email materials to support. Exported PNG files may contain project data and the source image; sharing the file also shares its embedded data.</p>
           <h4>User-Initiated Share Codes</h4>
@@ -305,12 +305,43 @@
           <p>Reports still upload only when you tap Send and are used only for restricted internal troubleshooting. Server rules remain unchanged: reports are retained for seven days after server receipt, become unavailable to internal readers on expiry, and are removed by scheduled cleanup. The local and server retention periods start separately, so the server retention period may end nearly fourteen days after the original failure. Only a minimal used-report-code marker is kept long term to prevent an old code from referring to another report.</p>
         </article>
         <article class="policy-block">
-          <h3>2. Optional iCloud Sync on iOS/iPadOS</h3>
+          <h3>2. Optional Doumen Account and Logged-In Device Management</h3>
+          <p>Doumen offers an optional account sign-in and automatic registration feature. Only when you actively open the sign-in flow, review and agree to the Terms of Service and this Privacy Policy, and sign in or register using an email verification code does Doumen transmit and process the following information through the Doumen account service:</p>
+          <h4>Account Identity, Profile, and Daily Check-In Information</h4>
+          <ul>
+            <li><strong>Email address</strong>: Used to send 6-digit one-time verification codes for sign-in, automatic registration, and account deletion confirmation, to authenticate your account, and to display your masked or read-only bound email in Account Management. Verification codes expire after 5 minutes and are used only for that verification.</li>
+            <li><strong>Account identifiers</strong>: A system-generated internal account ID and a cryptographically random, non-sequential public Account ID (<code>DM-XXXX-XXXX</code>). Your public Account ID is shown read-only in Account Management with one-tap copy solely for support troubleshooting and cannot be used to look up other users publicly.</li>
+            <li><strong>Nickname</strong>: A randomly numbered default nickname generated upon registration (such as <code>Doumen-XXXXX</code>) and any nickname you edit and save (2–20 characters) for in-app profile display, subject to basic safety and anti-impersonation checks.</li>
+            <li><strong>Built-in pixel avatar ID</strong>: The identifier of the character avatar you choose from Doumen's built-in pixel avatar set. Doumen does not support custom photo uploads and does not request photo-library permission for avatars.</li>
+            <li><strong>Commemorative badge status</strong>: For eligible early accounts created during the inaugural window (the first 10,000 registered accounts), the server records the unlocked status and grant timestamp of the "Founding Beader" commemorative badge. The internal counter used for eligibility stays strictly server-side and is never returned publicly.</li>
+            <li><strong>Daily check-in and Bead jar records</strong>: When you actively tap Check In, the server records your check-in date (UTC+8), consecutive check-in streak, Bead count earned, and jar color-mix entries solely to display and sync your Bead balance, historical jars, and check-in history inside the app.</li>
+            <li><strong>Necessary network information</strong>: The account service receives the network request's IP address solely for transport, rate limiting, and anti-abuse protection.</li>
+          </ul>
+          <p>The optional account feature in v1.6.0 does <strong>not</strong> upload your local patterns, source images, making progress, or inventory to Doumen account servers.</p>
+          <h4>Logged-In Device Information and Concurrency Management</h4>
+          <p>To secure your account and enforce your account's applicable concurrent sign-in device limit (default: 1 device), the account service records the following necessary information for each signed-in device:</p>
+          <ul>
+            <li><strong>Device model or name</strong> (falling back to a generic platform name if the OS restricts custom device names);</li>
+            <li><strong>Operating system platform and version</strong> (iOS or Android and OS version);</li>
+            <li><strong>Irreversible keyed hash of an anonymous per-install identifier</strong>: Used solely to recognize repeat sign-ins on the same app installation and rotate sessions in place (no IMEI, MAC address, or cross-app ad IDs);</li>
+            <li><strong>Hashed session token, session status, and last active timestamp</strong>: Only an irreversible cryptographic hash is stored server-side. Your device stores its session token in iOS Data Protection Keychain and keeps a local profile and Bead display cache for instant offline launch.</li>
+          </ul>
+          <p>You can view active devices and sign out other devices anytime under Account Management → Logged-In Devices. Signed-out devices revert safely to guest mode on their next online refresh without deleting any local patterns.</p>
+          <h4>Retention and In-App Self-Service Account Deletion</h4>
+          <ul>
+            <li><strong>Active sessions and temporary security records</strong>: Device sessions have a 30-day rolling expiration. Signed-out, revoked, or expired device records are retained up to 30 days so a signed-out device can show a one-time notice, then automatically cleaned up; verification challenges and replacement tickets expire within minutes.</li>
+            <li><strong>Self-service in-app deletion</strong>: You can permanently delete your account anytime via Me → Account Management → Delete Account by confirming the deletion impact and verifying a second 6-digit email code.</li>
+            <li><strong>Immediate erasure and local data preservation</strong>: Upon verified deletion, your cloud account identity, nickname, avatar selection, commemorative badge status, all daily check-in and Bead jar records, and all device session and pending verification records are <strong>immediately and permanently deleted</strong>. Local patterns, making progress, folders, and inventory on your device are not affected.</li>
+            <li><strong>Retired public Account ID tombstone</strong>: To prevent deleted Account IDs (<code>DM-XXXX-XXXX</code>) from ever being reissued, the server retains only an irreversible cryptographic hash and retirement timestamp, without plaintext IDs, email addresses, or profile data.</li>
+          </ul>
+        </article>
+        <article class="policy-block">
+          <h3>3. Optional iCloud Sync on iOS/iPadOS</h3>
           <p>If you enable iCloud sync on iOS/iPadOS, project files, source assets, and sync metadata are stored in your iCloud account through Apple services. Doumen does not operate a separate project-sync server and does not receive your iCloud project content through this feature.</p>
           <p>After sync is disabled, the current device stops syncing. Data already stored in iCloud remains under your control through Doumen, device settings, or iCloud. Apple processes this data under its terms and privacy policy.</p>
         </article>
         <article class="policy-block">
-          <h3>3. Analytics</h3>
+          <h3>4. Analytics</h3>
           <p>Doumen enables Umeng (U-App) mobile analytics only after you agree. If you decline, Doumen exits and you can open it again to choose.</p>
           <p>Umeng analytics is used to understand app launches, sessions, and feature usage so we can improve the product and perform basic anti-fraud checks. The information that may be processed includes:</p>
           <ul>
@@ -334,13 +365,13 @@
           <p>We require third parties to protect your information in accordance with this policy and applicable law.</p>
         </article>
         <article class="policy-block">
-          <h3>4. Extracting Images from Share Links</h3>
+          <h3>5. Extracting Images from Share Links</h3>
           <p>When you choose to extract images from a share link, Doumen requests the linked content and downloads images directly from the source platform and its image services. Those services receive the link information needed for the request (which may include a share token), your IP address, and network information such as request headers, and process it under their own rules. Doumen does not relay these requests through developer-operated servers; pattern recognition and editing remain on device. Saving images to Photos depends on your selection and system permission.</p>
           <h4>Announcement Requests</h4>
           <p>Versions of Doumen that support announcements request them from the announcement service, for example when refreshing on the home screen or returning to the foreground. The request includes the app version, release channel, operating system version, and device model; the server also receives the IP address needed for the network request.</p>
         </article>
         <article class="policy-block">
-          <h3>5. System Permissions</h3>
+          <h3>6. System Permissions</h3>
           <ul>
             <li>System photo or file picker: choose images to process;</li>
             <li>Photo-library add permission: save exported images to Photos;</li>
@@ -349,15 +380,16 @@
           </ul>
         </article>
         <article class="policy-block">
-          <h3>6. Retention, Deletion, and Your Rights</h3>
+          <h3>7. Retention, Deletion, and Your Rights</h3>
           <p>You manage local projects on your device; diagnostic records and submitted reports follow the windows and retention periods above. Uninstalling Doumen usually removes data in the app sandbox. Content saved to Photos, Files, iCloud on iOS/iPadOS, or shared with others must be managed or deleted in those locations. Support email is retained only as needed to respond, maintain necessary records, or meet legal obligations.</p>
+          <p>If you sign in to an optional Doumen Account, you can view or update your nickname and built-in avatar, manage logged-in devices, sign out, or permanently delete your account directly in Account Management. Retention periods and deletion effects for account data are described in Section 2 above.</p>
           <p>You can access, export, correct, or delete local data through Doumen and system features. You may also contact us to request access, correction, deletion, or other applicable privacy rights.</p>
           <h4>Children's Personal Information</h4>
           <p>If a user is under 14, their parent or other guardian should read this policy with them and decide whether to consent before their personal information is processed. The relevant sections of this policy describe the purposes, methods, types, third parties, and specified retention periods for information processing. A guardian may use the contact email below to request access, correction, deletion, withdrawal of consent, or to make a complaint.</p>
           <p>Doumen does not request a date of birth or age and does not use age identification, age gates, or profiling of minors.</p>
         </article>
         <article class="policy-block">
-          <h3>7. Policy Updates and Contact</h3>
+          <h3>8. Policy Updates and Contact</h3>
           <p>If our information practices change materially, we will update this policy and seek consent again where required by law.</p>
           <p>For questions, comments, or complaints, contact <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a>.</p>
         </article>
@@ -367,7 +399,7 @@
       <div class="section-head">
         <div>
           <h2>Terms of Service (iOS/iPadOS)</h2>
-          <p class="section-subtitle">Last Updated: November 13, 2026</p>
+          <p class="section-subtitle">Last Updated: December 10, 2026</p>
         </div>
       </div>
       <div class="policy-body">
@@ -387,7 +419,16 @@
           </ul>
         </article>
         <article class="policy-block">
-          <h3>3. Permitted and Prohibited Uses</h3>
+          <h3>3. Doumen Accounts and Multi-Device Sign-In Rules</h3>
+          <ul>
+            <li><strong>Email Verification Sign-In and Registration</strong>: A Doumen Account is optional and uses a passwordless 6-digit email verification code flow across 10 supported consumer email domains (<code>qq.com</code>, <code>163.com</code>, <code>126.com</code>, <code>yeah.net</code>, <code>139.com</code>, <code>189.cn</code>, <code>gmail.com</code>, <code>outlook.com</code>, <code>hotmail.com</code>, <code>icloud.com</code>). Self-service email changes are not currently supported.</li>
+            <li><strong>Nicknames, Built-In Avatars, Badges, and Beads</strong>: Only built-in pixel avatars are supported; nicknames must comply with applicable laws and must not impersonate Doumen staff. Early commemorative badges ("Founding Beader") and daily check-in "Beads" are non-transferable in-app account records with no monetary value and may not be traded or redeemed for cash.</li>
+            <li><strong>Concurrent Device Limits</strong>: Concurrent signed-in devices are governed by your account's applicable limit (default: 1 device). You can replace older devices during sign-in or remotely sign out devices under Account Management → Logged-In Devices; signed-out devices revert safely to guest mode without deleting local patterns.</li>
+            <li><strong>Irreversible Account Deletion</strong>: You may permanently delete your account anytime via Me → Account Management → Delete Account with a second 6-digit email verification code. Cloud identity, profile, public Account ID, commemorative badges, daily check-in and Bead jar records, and all active device sessions are immediately erased while local device data stays intact. Retired Account IDs are never reused; re-registering with the same email creates a brand-new account.</li>
+          </ul>
+        </article>
+        <article class="policy-block">
+          <h3>4. Permitted and Prohibited Uses</h3>
           <p>You may use Doumen to extract images from share links, generate bead patterns from local images, import existing pattern images with crop/color/OCR assistance, edit patterns, save and duplicate local projects, track inventory inputs, manage making-session progress, optionally sync projects through Apple iCloud on iOS/iPadOS, and export PNG/PDF pattern sheets.</p>
           <ul>
             <li>Do not use the app for illegal or unauthorized purposes.</li>
@@ -397,18 +438,18 @@
           </ul>
         </article>
         <article class="policy-block">
-          <h3>4. User Content, Local Files, and Third-Party Services</h3>
+          <h3>5. User Content, Local Files, and Third-Party Services</h3>
           <ul>
             <li>You are responsible for the images, patterns, and files you import, create, save, export, or share.</li>
             <li>Only import images you own or have permission to use, and comply with the source platform's terms of service. Copyright remains with the respective rights holders. Importing, editing, or exporting an image does not grant you additional rights to use or distribute it. Do not use this feature to infringe others' rights.</li>
             <li>Doumen stores projects locally by default. On iOS/iPadOS, it may optionally sync project data through Apple iCloud when you enable iCloud sync.</li>
-            <li>Doumen does not provide Xuyu Tech accounts, community publishing, online asset libraries, or bead purchasing services.</li>
+            <li>Doumen provides an optional Doumen Account service (core local features do not require signing in). Doumen does not provide community publishing, online asset libraries, or bead purchasing services.</li>
             <li>Apple system services such as Photos, Files, and App Store distribution are governed by Apple's own terms and policies.</li>
             <li>Color matching, OCR/import recognition, background cleanup, inventory estimates, making progress, and bead usage counts are craft references and may vary due to image quality, display differences, OCR errors, bead batches, lighting, and manual edits.</li>
           </ul>
         </article>
         <article class="policy-block">
-          <h3>5. Fees, Disclaimers, and Liability</h3>
+          <h3>6. Fees, Disclaimers, and Liability</h3>
           <ul>
             <li>Doumen is distributed as a free app.</li>
             <li>The app is provided "as is" and "as available" without warranties.</li>
@@ -417,7 +458,7 @@
           </ul>
         </article>
         <article class="policy-block">
-          <h3>6. Governing Law, Disputes, and Contact</h3>
+          <h3>7. Governing Law, Disputes, and Contact</h3>
           <p>To the extent permitted by law, these Terms are governed by the laws of the developer's principal place of business or residence. Mandatory consumer protection rules and platform rules apply where required.</p>
           <p>
             Contact:
