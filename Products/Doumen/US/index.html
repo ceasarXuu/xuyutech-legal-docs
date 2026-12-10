@@ -319,7 +319,7 @@
           </ul>
           <p>The optional account feature in v1.6.0 does <strong>not</strong> upload your local patterns, source images, making progress, or inventory to Doumen account servers.</p>
           <h4>Logged-In Device Information and Concurrency Management</h4>
-          <p>To secure your account and enforce your account's applicable concurrent sign-in device limit (default: 1 device), the account service records the following necessary information for each signed-in device:</p>
+          <p>To secure your account and enforce the concurrent sign-in device limit (up to 3 devices per account), the account service records the following necessary information for each signed-in device:</p>
           <ul>
             <li><strong>Device model or name</strong> (falling back to a generic platform name if the OS restricts custom device names);</li>
             <li><strong>Operating system platform and version</strong> (iOS or Android and OS version);</li>
@@ -423,7 +423,7 @@
           <ul>
             <li><strong>Email Verification Sign-In and Registration</strong>: A Doumen Account is optional and uses a passwordless 6-digit email verification code flow across 10 supported consumer email domains (<code>qq.com</code>, <code>163.com</code>, <code>126.com</code>, <code>yeah.net</code>, <code>139.com</code>, <code>189.cn</code>, <code>gmail.com</code>, <code>outlook.com</code>, <code>hotmail.com</code>, <code>icloud.com</code>). Self-service email changes are not currently supported.</li>
             <li><strong>Nicknames, Built-In Avatars, Badges, and Beads</strong>: Only built-in pixel avatars are supported; nicknames must comply with applicable laws and must not impersonate Doumen staff. Early commemorative badges ("Founding Beader") and daily check-in "Beads" are non-transferable in-app account records with no monetary value and may not be traded or redeemed for cash.</li>
-            <li><strong>Concurrent Device Limits</strong>: Concurrent signed-in devices are governed by your account's applicable limit (default: 1 device). You can replace older devices during sign-in or remotely sign out devices under Account Management → Logged-In Devices; signed-out devices revert safely to guest mode without deleting local patterns.</li>
+            <li><strong>Concurrent Device Limits</strong>: Each account supports up to 3 concurrently signed-in devices. You can replace older devices during sign-in or remotely sign out devices under Account Management → Logged-In Devices; signed-out devices revert safely to guest mode without deleting local patterns.</li>
             <li><strong>Irreversible Account Deletion</strong>: You may permanently delete your account anytime via Me → Account Management → Delete Account with a second 6-digit email verification code. Cloud identity, profile, public Account ID, commemorative badges, daily check-in and Bead jar records, and all active device sessions are immediately erased while local device data stays intact. Retired Account IDs are never reused; re-registering with the same email creates a brand-new account.</li>
           </ul>
         </article>

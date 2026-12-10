@@ -51,7 +51,7 @@ If you enable iCloud sync, you are responsible for using the intended Apple ID, 
 
 ### 3. Concurrent Device Limits and Over-Limit Replacement
 
-- Concurrent signed-in devices per Doumen Account are governed by your account's applicable device limit (default: 1 device).
+- Each Doumen Account supports up to 3 concurrently signed-in devices.
 - If you verify a new device when your account has already reached its device limit, you may review your active devices on the confirmation screen and choose existing device(s) to sign out in order to complete sign-in on the new device.
 - You may also view active devices and remotely sign out other devices at any time under Account Management → Logged-In Devices.
 - When a device is signed out remotely, replaced by a new device, or signed out due to a limit change, it reverts safely to local guest mode without deleting or blocking any local patterns, making progress, or inventory saved on that device.

@@ -52,7 +52,7 @@ This information is used solely for account authentication, profile and check-in
 
 ### Logged-In Device Information and Concurrency Management
 
-To secure your account and enforce your account's applicable concurrent sign-in device limit (default: 1 device), the account service records the following necessary information for each signed-in device:
+To secure your account and enforce the concurrent sign-in device limit (up to 3 devices per account), the account service records the following necessary information for each signed-in device:
 
 - **Device model or name** (falling back to a generic platform name if the OS restricts custom device names);
 - **Operating system platform and version** (iOS or Android and OS version);
