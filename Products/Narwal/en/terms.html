@@ -5,157 +5,246 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terms of Service | Narwal</title>
   <style>
-    :root { color-scheme: light dark; --ground:#0a0d14; --surface:#151e30; --ink:#eef3fa; --muted:#a9b7cc; --accent:#a9c9ff; }
+    :root { color-scheme: light dark; --ground:#0a0d14; --surface:#151e30; --ink:#eef3fa; --muted:#a9b7cc; --accent:#a9c9ff; --line:rgb(148 163 184 / .28); }
+    @media (prefers-color-scheme: light) {
+      :root { --ground:#f8fafc; --surface:#eef2f7; --ink:#0f172a; --muted:#475569; --accent:#1d4ed8; --line:rgb(100 116 139 / .24); }
+    }
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--ground); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
-    main { max-width:760px; margin:auto; padding:2rem 1.2rem 4rem; overflow-wrap:anywhere; }
+    body { margin:0; background:var(--ground); color:var(--ink); font:16px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:860px; margin:auto; padding:2rem 1.2rem 4rem; overflow-wrap:anywhere; }
     nav.top { display:flex; gap:1rem; flex-wrap:wrap; font-size:.92rem; margin-bottom:1.6rem; }
-    h1 { font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.1; letter-spacing:-.03em; margin:0 0 .5rem; }
-    h2 { font-size:1.26rem; line-height:1.3; margin:2.1rem 0 .6rem; }
-    h3 { font-size:1.03rem; line-height:1.35; margin:1.4rem 0 .45rem; }
+    h1 { font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.15; letter-spacing:-.02em; margin:0 0 .5rem; }
+    h2 { font-size:1.26rem; line-height:1.35; margin:2.2rem 0 .65rem; }
+    h3 { font-size:1.03rem; line-height:1.4; margin:1.4rem 0 .45rem; }
     p { margin:0; } p + p { margin-top:.8rem; }
     ul { padding-inline-start:1.25rem; margin:.5rem 0 0; } li + li { margin-top:.4rem; }
     a { color:var(--accent); }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em; background:var(--surface); padding:.1em .35em; border-radius:4px; }
     .updated, .operator { color:var(--muted); font-size:.88rem; }
-    .toc { background:var(--surface); padding:1rem 1.2rem; margin:1.3rem 0 0; font-size:.92rem; }
-    .toc ol { margin:0; padding-inline-start:1.2rem; } .toc li + li { margin-top:.25rem; }
+    .toc { background:var(--surface); padding:1rem 1.2rem; margin:1.3rem 0 0; font-size:.92rem; border-radius:8px; }
+    .toc ol { margin:0; padding-inline-start:1.25rem; } .toc li + li { margin-top:.25rem; }
     .toc a { text-decoration:none; } .toc a:hover { text-decoration:underline; }
-    table { width:100%; border-collapse:collapse; margin-top:.8rem; font-size:.91rem; }
-    th, td { text-align:start; vertical-align:top; padding:.55rem .6rem; border-bottom:1px solid rgb(128 128 128 / .3); }
-    th { color:var(--accent); font-weight:700; }
-    .note { margin-top:1rem; padding:.85rem 1rem; border-inline-start:3px solid var(--accent); background:var(--surface); }
-    footer { margin-top:2.6rem; padding-top:1.2rem; border-top:1px solid rgb(128 128 128 / .3); color:var(--muted); font-size:.88rem; }
-    @media (max-width:640px) {
-      table, thead, tbody, tr, th, td { display:block; }
-      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-      tr { padding-block:.65rem; border-bottom:1px solid rgb(128 128 128 / .3); }
-      td { padding:.1rem 0; border:0; } td:first-child { font-weight:650; }
-      td:not(:first-child)::before { content:attr(data-label) " · "; color:var(--accent); }
-    }
+    .table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:.8rem; border:1px solid var(--line); border-radius:8px; }
+    table { width:100%; min-width:580px; border-collapse:collapse; font-size:.89rem; }
+    th, td { text-align:start; vertical-align:top; padding:.6rem .7rem; border-bottom:1px solid var(--line); }
+    tbody tr:last-child td { border-bottom:0; }
+    th { color:var(--accent); font-weight:700; background:var(--surface); }
+    .note { margin-top:1rem; padding:.85rem 1rem; border-inline-start:3px solid var(--accent); background:var(--surface); border-radius:0 8px 8px 0; }
+    footer { margin-top:2.6rem; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; line-height:1.8; }
   </style>
 </head>
 <body>
 <main>
-  <nav class="top"><a href="../index.html">Narwal</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="../zh/privacy.html">中文</a></nav>
+  <nav class="top"><a href="../index.html">Narwal</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="../zh/terms.html" lang="zh-CN">中文</a></nav>
   <h1>Terms of Service</h1>
-  <p class="updated">Version 2.0 · Effective November 30, 2026</p>
-  <p class="operator">Operator: Zhang Xu (张旭), an individual developer · Contact: <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a></p>
-  <nav class="toc" aria-label="Contents"><ol><li><a href="#service">1. The service</a></li><li><a href="#eligibility">2. Eligibility</a></li><li><a href="#account">3. No account; your devices and credentials</a></li><li><a href="#licence">4. Licence and open source</a></li><li><a href="#use">5. Acceptable use</a></li><li><a href="#content">6. Your content</a></li><li><a href="#remote">7. Remote instructions and AI output</a></li><li><a href="#thirdparty">8. Third-party services and compatibility</a></li><li><a href="#availability">9. Availability and changes</a></li><li><a href="#warranty">10. Warranty and disclaimers</a></li><li><a href="#liability">11. Limitation of liability</a></li><li><a href="#indemnity">12. Indemnity</a></li><li><a href="#suspension">13. Suspension and termination</a></li><li><a href="#law">14. Governing law and disputes</a></li><li><a href="#changes">15. Changes to these terms</a></li><li><a href="#general">16. General</a></li><li><a href="#contact">17. Contact</a></li></ol></nav>
-<p>These terms are an agreement between you and Zhang Xu (张旭), the individual developer who publishes Narwal, covering the Narwal app for iPhone and iPad, the Narwal desktop plugin, and this website. Please read them before you use the service. Section 15 explains how the agreement is formed and what happens if you do not accept it.</p>
-    <p>How Narwal handles personal data is described separately in the <a href="privacy.html">Privacy Policy</a>, which forms part of these terms.</p>
-    <section id="service">
-      <h2>1. The service</h2>
-      <p>Narwal is an independently developed third-party client for DeepSeek Harness (&ldquo;DSH&rdquo;). It lets a paired iPhone or iPad view sessions, send instructions, answer agent questions, receive task alerts and review usage information for a DSH instance running on your own Mac. This version works entirely on your own devices: there is no Narwal server, no Narwal account and no Narwal backend that receives your sessions.</p>
-      <p>The service depends on software and infrastructure you supply: a Mac that stays reachable, a running DSH instance, the Narwal plugin, a compatible app version, and a network path between them — a local network or a private network such as Tailscale that you configure. We do not operate DSH, we do not host your sessions, and we cannot restore a session, workspace or file that exists only on your machine.</p>
-      <p><strong>Narwal is not affiliated with, endorsed by, or sponsored by DeepSeek.</strong> DeepSeek Harness, DeepSeek, Apple, Tailscale, GitHub and other names are the property of their owners and are used only to describe compatibility.</p>
-    </section>
-    <section id="eligibility">
-      <h2>2. Eligibility</h2>
-      <p>You must be at least 16 years old in the European Economic Area and the United Kingdom, and at least 13 elsewhere, or older where local law sets a higher age for consenting to online services. If you use Narwal for an organisation, you confirm that you are authorised to accept these terms for it, and &ldquo;you&rdquo; includes that organisation.</p>
-      <p>You are responsible for meeting the requirements that apply to you, including any rules your employer sets for remote access to its devices, code and data, and any export-control or sanctions restrictions on the software and services you use with Narwal. You may not use Narwal if you are barred from receiving it under applicable law.</p>
-    </section>
-    <section id="account">
-      <h2>3. No account; your devices and credentials</h2>
-      <p>Narwal does not create an account. Your access is defined by pairings between your devices. A pairing QR code, pairing link or credential grants access to the paired desktop, so treat it like a password.</p>
-      <p>You are responsible for the devices you pair, for keeping their operating systems and the app updated, and for every instruction that reaches your Mac through a pairing you created. Pair only devices and DSH instances you are entitled to use. If a device is lost, sold, repaired by someone else, or you suspect a credential has been exposed, revoke the pairing in the plugin settings on your Mac and remove the saved connection in the app.</p>
-      <p>We cannot recover a pairing or its credentials for you, and we cannot revoke a pairing from our side: revocation happens on your Mac. If you lose access to that Mac, the pairing ends with it.</p>
-    </section>
-    <section id="licence">
-      <h2>4. Licence and open source</h2>
-      <p>The desktop plugin source code in the public repository is licensed to you under the <a href="https://github.com/ceasarXuu/narwal-dsh-remote/blob/main/LICENSE">MIT License</a>. That licence governs your rights in the code, including modification and redistribution, and it prevails over these terms for the code itself.</p>
-      <p>For the Narwal app, we grant you a personal, non-exclusive, non-transferable, revocable licence to install and use the app on Apple devices that you own or control, as permitted by the App Store Terms of Service and the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard End User License Agreement</a>. The app is licensed, not sold. You may not copy, decompile, reverse engineer, or create derivative works of the app except to the extent that applicable law or the open-source licences of its components expressly permit, and you may not redistribute the app.</p>
-      <p>Where you obtain the app from the App Store, you acknowledge that these terms are between you and us, not Apple; that Apple has no obligation to furnish maintenance or support for the app; and that Apple is a third-party beneficiary of these terms and may enforce them against you. Apple&rsquo;s own terms govern the App Store transaction itself.</p>
-      <p>This website and its text are our content. You may link to it and quote it with attribution. Trademarks, logos and product names remain the property of their owners.</p>
-    </section>
-    <section id="use">
-      <h2>5. Acceptable use</h2>
-      <p>You agree not to:</p>
-      <ul>
-        <li>access a device, DSH instance, workspace or account that you are not authorised to use, or help anyone else do so;</li>
-        <li>evade, disable or interfere with access controls, encryption or authentication;</li>
-        <li>probe, scan, overload or disrupt our website or distribution infrastructure, or attempt unauthorised access to it or to another user&rsquo;s pairing;</li>
-        <li>use Narwal to carry content that is unlawful in the jurisdiction where you or the recipient is located, or to distribute malware, conduct fraud, or infringe another person&rsquo;s rights;</li>
-        <li>resell, sublicense or commercially exploit the app except as we expressly permit in writing or the open-source licence allows;</li>
-        <li>misrepresent your identity or affiliation, or use Narwal&rsquo;s name or marks in a way that suggests endorsement;</li>
-        <li>use the service in a way that would require us to obtain a licence, registration or approval we do not hold in your jurisdiction;</li>
-        <li>use automated means to create pairings at scale.</li>
-      </ul>
-      <p>We may investigate suspected violations and may end the agreement as described in section 13. Because your sessions never reach us, we cannot inspect them: we act on what we can observe, such as abuse reports and published conduct.</p>
-    </section>
-    <section id="content">
-      <h2>6. Your content</h2>
-      <p>You keep all rights you already hold in your code, files, prompts, attachments, messages and other content. We claim no ownership of it and, because session content travels only between your own devices, we do not obtain a licence to use it for our own purposes.</p>
-      <p>You are responsible for having the right to send, store and share that content, including workspace code, third-party material, personal data about other people, and confidential information. If your content includes someone else&rsquo;s personal data, you are responsible for the lawful basis on which you process it and for answering that person&rsquo;s requests; we are not a party to that relationship.</p>
-      <p>Content that stays on your Mac is stored and backed up by you or your organisation. We hold no copy and cannot retrieve it.</p>
-    </section>
-    <section id="remote">
-      <h2>7. Remote instructions and AI output</h2>
-      <p><strong>An instruction sent from your phone can run commands on your Mac, change or delete files, call external services, transmit data and incur charges.</strong> What actually runs depends on your DSH configuration, the model and tools you enable, and the permissions those tools have. Before you send an instruction or confirm that a task should continue, check which device, workspace and permissions are in scope.</p>
-      <p>Tasks already running on the desktop may continue after you close the app, disconnect or revoke a pairing. Ending a remote session does not stop a task. To stop one, use DSH on the desktop or an authorised device that can reach the session, and confirm its final state there.</p>
-      <p>AI output can be wrong, incomplete, outdated or unsafe, and tool actions can have effects that cannot be undone. Narwal does not review or endorse generated code, commands or conclusions, and they are not professional advice. Review them before you rely on them, and keep backups of anything you cannot afford to lose.</p>
-      <p>Model providers process your content under their own terms. You are responsible for choosing a provider whose terms and data practices suit the content you send, and for any charges it bills you.</p>
-    </section>
-    <section id="thirdparty">
-      <h2>8. Third-party services and compatibility</h2>
-      <p>Narwal interoperates with software we do not control. DSH, iOS, Tailscale, GitHub, npm and the model providers each have their own terms and availability. We do not guarantee that a future release of any of them will keep working with Narwal, and we are not responsible for their acts, omissions, outages or changes in price.</p>
-      <p>Compatibility notes published in the repository describe the versions we have tested. Features described in documentation may be absent from your build, region or version, and features may be added, changed or withdrawn as the underlying software evolves.</p>
-    </section>
-    <section id="availability">
-      <h2>9. Availability and changes</h2>
-      <p>Narwal works over your own devices and network, and we do not operate a service that must stay online for it to function. Your sessions depend on your Mac, DSH, the plugin and your network path; those can fail, and we do not promise uninterrupted operation.</p>
-      <p>We may modify or discontinue a feature of the app or the plugin where we have a legitimate reason: security, legal requirements, upstream changes in DSH or iOS, or low use. We will give reasonable advance notice of a change that materially affects you.</p>
-      <p>Compatibility notes in the repository describe the versions we have tested. A version you already installed stays usable, except where a security or legal reason requires us to ask you to stop using it.</p>
-    </section>
-    <section id="warranty">
-      <h2>10. Warranty and disclaimers</h2>
-      <p>To the extent permitted by law, the service is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of any kind, whether express, implied or statutory, including implied warranties of merchantability, fitness for a particular purpose, title, accuracy and non-infringement. We do not warrant that the service will be error-free, secure against every attack, or that any defect will be corrected.</p>
-      <p><strong>Nothing in these terms excludes or limits a warranty, right or remedy that mandatory law gives you and that cannot lawfully be excluded.</strong> That includes, for consumers in the European Economic Area and the United Kingdom, the statutory conformity rights in the sale of goods and supply of digital content and services, and for consumers in Australia and New Zealand, the consumer guarantees in the Australian Consumer Law and the Consumer Guarantees Act 1993. In Australia, our goods and services come with guarantees that cannot be excluded; where a guarantee applies and the failure is not a major failure, you may have the service remedied or receive compensation for the reduction in value.</p>
-    </section>
-    <section id="liability">
-      <h2>11. Limitation of liability</h2>
-      <p>To the extent permitted by law, we are not liable for indirect, incidental, special, consequential, exemplary or punitive damages, or for lost profits, lost revenue, lost business, lost data, lost code, corrupted files, failed deployments, or the cost of substitute services, arising out of or relating to your use of Narwal, even if we were advised that such damage was possible.</p>
-      <p>To the extent permitted by law, our total aggregate liability for all claims relating to the service in any twelve-month period is limited to CNY 100 (or the equivalent in your currency). Narwal is currently free of charge, so this cap is the measure of our liability.</p>
-      <p>We do not exclude or limit liability for death or personal injury caused by negligence, for fraud or fraudulent misrepresentation, for gross negligence or wilful misconduct, or for any other liability that cannot lawfully be excluded or limited. Nothing here limits your statutory consumer rights, including your right to a remedy for a failure of a consumer guarantee.</p>
-      <p>You are responsible for the consequences of instructions you send and for the configuration and permissions of your own Mac. Because we cannot read your content and do not control your DSH tools, we are not responsible for what those tools do when you ask them to run.</p>
-    </section>
-    <section id="indemnity">
-      <h2>12. Indemnity</h2>
-      <p>To the extent permitted by law, you agree to indemnify us against third-party claims, losses and reasonable costs (including legal fees) that arise from your content, your instructions, your breach of these terms, or your unauthorised access to a device or account. This does not apply to the extent the claim results from our own breach, negligence or wilful misconduct, and it does not apply to consumers to the extent local law prohibits it.</p>
-    </section>
-    <section id="suspension">
-      <h2>13. Suspension and termination</h2>
-      <p>You may stop using Narwal at any time; section 14 explains how to end the agreement. Removing a connection in the app clears the saved pairing on that device, and revoking a pairing in the plugin withdraws the corresponding desktop access. Removing the app and revoking the pairing is all that is needed to end your use.</p>
-      <p>We may end the agreement or withdraw the licence to the app if you materially breach these terms, if we are required to by law, or if we discontinue the app or the plugin. Narwal has no account and no server-side access to withdraw, so ending the agreement means you stop using the app and the plugin. Where the circumstances allow and the law does not prohibit it, we will give notice and a reasonable opportunity to fix the issue.</p>
-      <p>Sections that by their nature should survive termination &mdash; including content ownership, disclaimers, limitation of liability, indemnity and governing law &mdash; survive.</p>
-    </section>
-    <section id="law">
-      <h2>14. Governing law and disputes</h2>
-      <p>These terms are governed by the laws of mainland China, without regard to conflict-of-law rules. The courts with jurisdiction at the developer&rsquo;s domicile in mainland China have non-exclusive jurisdiction over disputes, and you may also bring a claim in the courts of your own country of residence where the law gives you that right.</p>
-      <p><strong>This choice of law does not remove the protection of mandatory rules of the country where you live.</strong> If you are a consumer resident in the European Economic Area, the United Kingdom, Switzerland, Australia, New Zealand, Japan, South Korea, Singapore, Brazil or another jurisdiction whose law gives consumers a mandatory local forum or mandatory local consumer protections, you keep those protections and may bring proceedings in your local courts. In particular, a consumer in the European Economic Area may bring proceedings in the courts of their place of residence, and claims under the UK GDPR or the GDPR may be brought where the consumer resides.</p>
-      <p>Before starting proceedings, please write to us at the address in section 17: most disagreements are resolved faster that way. If you are in the European Economic Area you may also use a consumer dispute resolution body where one is available, and nothing prevents you from complaining to a supervisory authority about data protection matters.</p>
-      <p><strong>If you do not accept these terms, do not use the service.</strong> You accept them by installing the app or installing the plugin. If you have already started using the service and do not accept a revised version, stop using it before the revision takes effect.</p>
-    </section>
-    <section id="changes">
-      <h2>15. Changes to these terms</h2>
-      <p>We may revise these terms when the service, the law or our practices change. The version and effective date at the top identify the current text, and earlier versions remain in the repository history. For a change that materially affects your rights or obligations, we will give notice in the app, on this site or by email at least 30 days before it takes effect, unless a shorter period is required by law or by a security emergency. If you do not accept the change, you may stop using the service before it takes effect; continued use after the effective date means you accept the revised terms.</p>
-      <p>These terms are published in English and Simplified Chinese. If the versions differ, the English version controls to the extent the law allows, and mandatory rights under your local law are unaffected.</p>
-    </section>
-    <section id="general">
-      <h2>16. General</h2>
-      <p><strong>Entire agreement.</strong> These terms and the Privacy Policy are the whole agreement between us about the service, and replace any earlier statement or understanding on the same subject.</p>
-      <p><strong>Severability.</strong> If a provision is held invalid or unenforceable, it is limited or removed to the minimum extent necessary, and the remaining provisions stay in force.</p>
-      <p><strong>No waiver.</strong> If we do not enforce a provision on one occasion, we do not waive our right to enforce it later.</p>
-      <p><strong>Assignment.</strong> You may not assign these terms without our written consent. We may assign them to a successor operator of Narwal, and we will give notice as described in the Privacy Policy.</p>
-      <p><strong>Force majeure.</strong> Neither party is liable for a failure caused by an event beyond its reasonable control, including network or hosting outages, natural events, war, civil unrest, or government action.</p>
-      <p><strong>Language.</strong> The English version controls where the law allows; translations are provided for convenience.</p>
-      <p><strong>Third-party beneficiaries.</strong> Apple is a third-party beneficiary of these terms as they apply to the app obtained from the App Store and may enforce them. No other person who is not a party has rights under these terms, except as local law provides.</p>
-    </section>
-    <section id="contact">
-      <h2>17. Contact</h2>
-      <p>Questions about these terms, notices of a breach, and legal correspondence should go to <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a>. General questions can also be raised in public <a href="https://github.com/ceasarXuu/narwal-dsh-remote/issues">GitHub Issues</a>; keep personal information, credentials, session records and unredacted logs out of public posts.</p>
-      <p>Narwal is published by Zhang Xu (张旭), an individual developer based in mainland China, who is the party to this agreement. You can also open these terms in the app under Settings &rarr; About.</p>
-    </section>
-  <footer>Narwal · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a></footer>
+  <p class="updated">Version 3.0 · Updated and Effective December 11, 2026</p>
+  <p class="operator">Operator: Zhang Xu (张旭), an individual developer · Contact: <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> · ICP Filing: <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></p>
+  <nav class="toc" aria-label="Contents"><ol>
+    <li><a href="#service">1. The service and product scope</a></li>
+    <li><a href="#eligibility">2. Eligibility</a></li>
+    <li><a href="#account">3. No account registration; pairing &amp; security</a></li>
+    <li><a href="#subscriptions">4. Auto-renewable subscriptions, free trials &amp; quota rules</a></li>
+    <li><a href="#licence">5. Software licence, open source &amp; Apple Standard EULA</a></li>
+    <li><a href="#use">6. Acceptable use</a></li>
+    <li><a href="#content">7. Your content and ownership</a></li>
+    <li><a href="#remote">8. Remote Terminal, remote instructions &amp; AI disclaimer</a></li>
+    <li><a href="#thirdparty">9. Third-party services and compatibility</a></li>
+    <li><a href="#availability">10. Availability and changes</a></li>
+    <li><a href="#warranty">11. Warranties and disclaimers</a></li>
+    <li><a href="#liability">12. Limitation of liability</a></li>
+    <li><a href="#indemnity">13. Indemnity</a></li>
+    <li><a href="#suspension">14. Suspension, termination &amp; cancellation</a></li>
+    <li><a href="#law">15. Governing law and disputes</a></li>
+    <li><a href="#changes">16. Changes to these terms</a></li>
+    <li><a href="#general">17. General terms</a></li>
+    <li><a href="#contact">18. Contact</a></li>
+  </ol></nav>
+
+  <p style="margin-top:1.1rem;">These Terms of Service (<strong>&ldquo;Terms&rdquo;</strong>) form a legally binding agreement between you and <strong>Zhang Xu (张旭)</strong>, the individual developer who publishes and operates Narwal, governing the Narwal mobile app (iPhone, iPad, and supported Android builds), the Narwal desktop plugin, our optional end-to-end encrypted relay, subscription billing, and push gateway services, and this website. To the extent your iOS/iPadOS download from the Apple App Store is governed by Apple&rsquo;s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement (Standard EULA)</a>, that Standard EULA governs the App Store software license and is supplemented by these Terms. Our <a href="privacy.html">Privacy Policy</a> forms an integral part of these Terms.</p>
+
+  <section id="service">
+    <h2>1. The service and product scope</h2>
+    <p>Narwal is an independently developed third-party client for DeepSeek Harness (<strong>&ldquo;DSH&rdquo;</strong>). By pairing your mobile device with the Narwal desktop plugin running inside DSH on your own computer (macOS, Windows, or Linux), Narwal provides:</p>
+    <ul>
+      <li><strong>LAN / Tailscale direct connections &amp; E2EE Remote Relay:</strong> Unlimited direct connections over local Wi-Fi or your own Tailscale private network at no charge, plus optional v2 Noise-protocol end-to-end encrypted off-LAN Relay for paid subscribers (note: legacy v1 LAN pairings used unencrypted <code>ws://</code>; legacy users should re-pair via QR code for Noise E2EE).</li>
+      <li><strong>AI session control, file previews &amp; task alerts:</strong> Viewing sessions, sending prompts, answering agent questions, transferring files/images, and receiving local or remote task alerts.</li>
+      <li><strong>Remote Terminal:</strong> Interactive mobile access to local shell / PTY terminals running on your paired desktop.</li>
+      <li><strong>GitHub Projects / Issues integration &amp; Git branch badges:</strong> Viewing local Git branch badges and GitHub Projects/Issues boards retrieved directly via your desktop&rsquo;s own Git and GitHub CLI (<code>gh</code>) credentials.</li>
+      <li><strong>LocalWeb preview:</strong> Tunneling local desktop loopback development servers (<code>localhost</code>) to an in-app mobile preview (free on LAN/Tailscale direct; Pro-exclusive over Relay).</li>
+      <li><strong>Custom assistant (Maid / Narwal) &amp; on-device App Lock:</strong> Local assistant customization and local 6-digit PIN passcode locking stored in on-device secure storage.</li>
+    </ul>
+    <p><strong>Narwal is not affiliated with, endorsed by, or sponsored by DeepSeek.</strong> DeepSeek Harness, DeepSeek, Apple, Tailscale, GitHub, Google, Umeng+, and other marks belong to their respective owners and are used solely to describe compatibility or integration.</p>
+  </section>
+
+  <section id="eligibility">
+    <h2>2. Eligibility</h2>
+    <p>You must be at least <strong>16 years old</strong> in the EEA and UK, at least <strong>14 years old</strong> in mainland China (with parental/guardian consent required for paid purchases by minors under 18), and at least <strong>13 years old</strong> elsewhere, or older where local law sets a higher digital consent age. If you use Narwal on behalf of an organization, you represent that you have authority to bind that organization.</p>
+    <p>You are responsible for complying with your employer&rsquo;s or organization&rsquo;s policies on remote access to devices, source code, and internal networks, as well as applicable export-control and sanctions laws.</p>
+  </section>
+
+  <section id="account">
+    <h2>3. No account registration; pairing &amp; security</h2>
+    <p>Narwal does not require an email, phone number, or password account. Access is governed by cryptographic device pairings, and a pseudonymous installation identifier and <strong>Narwal ID</strong> (such as <code>NW-GL-XXXX-XXXX</code>) are assigned for subscription and relay routing.</p>
+    <p><strong>Treat pairing QR codes, pairing links, and credentials like passwords to your computer.</strong> You are responsible for every device you pair and every instruction sent through your pairings. If a device is lost, sold, repaired, or compromised, immediately revoke the pairing in the desktop plugin and remove the saved connection in the app.</p>
+  </section>
+
+  <section id="subscriptions">
+    <h2>4. Auto-renewable subscriptions, free trials &amp; quota rules</h2>
+    <p>This section governs all paid subscriptions offered via the Apple App Store (or other supported stores) in compliance with <strong>Apple App Store Review Guideline 3.1.2</strong> and applicable consumer protection laws.</p>
+
+    <h3>4.1 Plans and features</h3>
+    <div class="table-wrap" role="region" aria-label="Subscription plans" tabindex="0">
+      <table>
+        <thead><tr><th>Plan</th><th>Paired desktops</th><th>Included features &amp; Relay allowances</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>1 desktop</td><td>Unlimited Wi-Fi / Tailscale direct connections (including local file transfer, direct LocalWeb preview, and local Git branch badges); excludes off-LAN Relay, Remote Terminal, and GitHub Projects/Issues</td></tr>
+          <tr><td>Narwal Plus (Monthly Auto-Renewable)</td><td>Up to 2 desktops</td><td>End-to-end encrypted off-LAN Relay, Remote Terminal, GitHub Projects/Issues; <strong>500 MB/month</strong> Relay business quota for files, originals &amp; terminal I/O (text chat &amp; 640px thumbnails exempt from business quota), plus a <strong>3 GB/month</strong> full-tunnel anti-abuse cap (reaching the tunnel cap pauses all Relay traffic including text chat)</td></tr>
+          <tr><td>Narwal Pro (Monthly Auto-Renewable)</td><td>Up to 10 desktops</td><td>Everything in Plus, Pro-exclusive LocalWeb preview over Relay; <strong>2 GB/month</strong> Relay business quota for files, originals, terminal I/O &amp; web previews (text chat &amp; 640px thumbnails exempt from business quota), plus an <strong>8 GB/month</strong> full-tunnel anti-abuse cap (reaching the tunnel cap pauses all Relay traffic including text chat)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:.8rem;"><strong>Price and offer terms displayed prior to purchase:</strong> Across both the Subscription screen and any promotional reward or voucher redemption flow (such as in Settings &rarr; Account), the in-app purchase or redemption confirmation control remains gated until the selected plan&rsquo;s localized currency recurring price, monthly billing period, and applicable introductory or promotional offer terms are loaded and visibly displayed before StoreKit purchase confirmation. If additional tiers or billing intervals (such as annual plans) are offered in the future, their exact pricing and renewal terms will likewise be clearly displayed prior to confirmation.</p>
+
+    <h3>4.2 Free trials, introductory offers &amp; promotional vouchers</h3>
+    <ul>
+      <li><strong>The 7-day free trial applies exclusively to eligible first-time Narwal Plus subscribers</strong> who have never previously held a Narwal subscription (Narwal Pro does not include a 7-day free trial; any separate introductory offer is disclosed on the purchase screen).</li>
+      <li>Trial eligibility is verified by the Apple App Store and prior subscription history; users who currently hold or have previously held a Narwal subscription are not eligible for a free trial.</li>
+      <li>Unless you cancel at least <strong>24 hours before the end of the 7-day free trial</strong>, the trial automatically converts into a paid monthly subscription charged to your Apple ID account at the recurring monthly price displayed at purchase.</li>
+      <li><strong>Promotional reward &amp; voucher offers:</strong> If you redeem a referral or promotional reward voucher via Apple App Store promotional offers, the applicable promotional offer terms, post-offer recurring monthly price, and billing period are displayed prior to StoreKit confirmation; after the promotional period ends, the subscription automatically renews at the displayed standard recurring rate unless canceled at least 24 hours beforehand.</li>
+      <li>Any unused portion of a free trial period is forfeited if you upgrade or switch plans before the trial ends, where applicable under Apple rules.</li>
+    </ul>
+
+    <h3>4.3 Payment, auto-renewal, renewal status &amp; cancellation</h3>
+    <ul>
+      <li><strong>Payment:</strong> Payment is charged to your Apple ID account upon confirmation of purchase (or upon expiration of an eligible free trial).</li>
+      <li><strong>Auto-renewal:</strong> Subscriptions automatically renew at the end of each billing period unless auto-renew is turned off at least <strong>24 hours before the end of the current period</strong>. Your Apple ID account will be charged for renewal within 24 hours prior to the end of the current period at the selected plan&rsquo;s displayed recurring rate.</li>
+      <li><strong>Renewal status visibility &amp; billing notices:</strong> Narwal displays your current subscription status and known next renewal or expiration date in-app under <strong>Settings &rarr; Subscription</strong>, together with a direct link to Apple&rsquo;s Subscription Management page where you can cancel at least 24 hours before renewal. Any platform-level billing, receipt, or renewal notices are subject to Apple App Store rules and your Apple ID / device notification settings (Narwal does not independently send or guarantee Apple-delivered advance reminders for ordinary monthly renewals, including in the mainland China storefront).</li>
+      <li><strong>Managing &amp; canceling:</strong> You can manage your subscription or turn off auto-renewal anytime in your device&rsquo;s <strong>Settings &rarr; Apple ID &rarr; Subscriptions</strong> or at <a href="https://apps.apple.com/account/subscriptions">App Store Subscriptions</a> (also accessible via &ldquo;Manage subscription&rdquo; at the bottom of Narwal&rsquo;s Subscription screen). <strong>Uninstalling the app, unpairing desktops, or deleting local data does not cancel an active App Store subscription.</strong></li>
+      <li><strong>Restore purchases:</strong> After reinstalling or changing devices, tap &ldquo;Restore purchases&rdquo; on the Subscription screen while signed in to the same Apple ID.</li>
+    </ul>
+
+    <h3>4.4 Refunds and billing disputes</h3>
+    <p>All App Store billing, tax collection, and refund requests are handled directly by Apple under the Apple Media Services Terms and Conditions. To request a refund, submit a claim at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>. We cannot directly process App Store refunds.</p>
+
+    <h3>4.5 Relay traffic quotas, encrypted tunnel cap, reset cadence &amp; upgrades</h3>
+    <ul>
+      <li><strong>Monthly business quota (500 MB/mo Plus; 2 GB/mo Pro):</strong> Meters attachments, original images, Remote Terminal I/O, and Relay LocalWeb previews; encrypted text chat and 640px thumbnails are exempt from the business quota. When business quota is reached, business Relay transfers pause while Relay text chat and unlimited Wi-Fi/Tailscale direct transfers continue.</li>
+      <li><strong>Monthly encrypted tunnel anti-abuse cap (3 GB/mo Plus; 8 GB/mo Pro):</strong> To protect shared relay infrastructure against automated or abusive traffic, total encrypted tunnel bytes are also metered. <strong>Exhausting the encrypted tunnel cap pauses all Relay traffic (including text chat)</strong> until the next reset or an upgrade to a higher tier; direct Wi-Fi/Tailscale connections remain unaffected.</li>
+      <li><strong>Reset schedule &amp; trial window:</strong> Paid subscription quotas reset on <strong>UTC calendar months</strong>. The 7-day Plus free trial uses a separate trial quota window before transitioning to the paid monthly window.</li>
+      <li><strong>Upgrades retain same-window usage:</strong> Upgrading from Plus to Pro within the same billing window retains bytes already consumed in that window and immediately expands remaining capacity up to Pro&rsquo;s higher cap (e.g., upgrading after using 400 MB provides 1.6 GB of remaining Pro business quota for that window).</li>
+      <li><strong>Seat convergence on expiration/downgrade:</strong> If your subscription expires or downgrades below the number of paired desktops, excess desktops beyond the active plan limit are locked from connecting (<strong>local pairing configs are preserved without deletion</strong>) until you upgrade or remove excess devices.</li>
+    </ul>
+  </section>
+
+  <section id="licence">
+    <h2>5. Software licence, open source &amp; Apple Standard EULA</h2>
+    <p>The Narwal desktop plugin source code in the public repository is licensed under the <a href="https://github.com/ceasarXuu/narwal-dsh-remote/blob/main/LICENSE">MIT License</a>, which governs your rights in that code and prevails over these Terms for the open-source code itself.</p>
+    <p>To the extent your iOS/iPadOS download of the Narwal mobile app from the Apple App Store is governed by Apple&rsquo;s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement (Standard EULA)</a> (licensed, not sold), that Standard EULA governs the App Store software license and is supplemented by these Terms of Service; if any provision of these Terms conflicts with the Apple Standard EULA regarding the App Store software license itself, the Apple Standard EULA prevails. Except as expressly permitted by applicable law or open-source licences, you may not copy, decompile, reverse engineer, create derivative works from, or redistribute the app.</p>
+    <p><strong>Apple App Store notice:</strong> Where you obtain the app from the Apple App Store, you acknowledge and agree that: (1) these Terms are between you and Zhang Xu, not Apple Inc.; (2) Apple has no obligation to furnish any maintenance, support, or product warranty services for the app; (3) in the event of any failure of the app to conform to an applicable warranty, you may notify Apple and Apple will refund the purchase price (if any) for the app, and to the maximum extent permitted by law Apple has no other warranty obligation whatsoever; and (4) Apple and Apple&rsquo;s subsidiaries are third-party beneficiaries of these Terms and may enforce them against you upon your acceptance.</p>
+  </section>
+
+  <section id="use">
+    <h2>6. Acceptable use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>access any device, DSH instance, repository, workspace, or internal network without authorization;</li>
+      <li>bypass, tamper with, or disable subscription verification, seat caps, traffic metering, access controls, or Noise encryption;</li>
+      <li>use Narwal Relay as a general-purpose VPN, public proxy, P2P file-sharing relay, crypto-mining channel, scraper, DDoS conduit, or bulk automated traffic tunnel;</li>
+      <li>probe, scan, overload, or disrupt our relay servers, billing endpoints, push gateway, or this website;</li>
+      <li>transmit unlawful content, malware, or infringing material;</li>
+      <li>resell, rent out subscription seats, or commercially redistribute the app without written permission.</li>
+    </ul>
+    <p>Without inspecting encrypted content, we may rate-limit, suspend relay routes, or terminate service for pseudonymous route/install IDs exhibiting abuse, circumvention, or material breach.</p>
+  </section>
+
+  <section id="content">
+    <h2>7. Your content and ownership</h2>
+    <p>You retain all ownership and intellectual property rights in your code, prompts, files, scripts, custom avatars, and other content. We claim no ownership over your content and never use it for AI training or unrelated commercial purposes. Content stored on your desktop is solely your responsibility to back up; we hold no copies and cannot recover lost local data.</p>
+  </section>
+
+  <section id="remote">
+    <h2>8. Remote Terminal, remote instructions &amp; AI disclaimer</h2>
+    <div class="note">
+      <p><strong>Important risk notice:</strong> AI prompts and interactive <strong>Remote Terminal</strong> shell commands sent from your mobile device execute directly on your desktop under your OS account privileges. They can <strong>irreversibly modify or delete files, alter system configurations, push to Git/GitHub repositories, expose local ports via LocalWeb, call external APIs, or incur third-party cloud and model charges</strong>.</p>
+    </div>
+    <ul>
+      <li><strong>Shell &amp; tool execution responsibility:</strong> Narwal acts strictly as a remote interface between your own devices and does not audit, filter, or guarantee the safety of shell commands or DSH tool actions. Always verify the active desktop, workspace, and command impact before executing or approving actions.</li>
+      <li><strong>Background execution:</strong> Processes or agent tasks already running on your desktop continue even if you close the mobile app, lose connectivity, or revoke a pairing. Confirm task termination directly on your desktop when needed.</li>
+      <li><strong>AI-generated content disclaimer:</strong> AI replies, generated code, and recommendations come from DSH and your chosen third-party model providers. AI output may be inaccurate, insecure, incomplete, or infringing and <strong>does not constitute professional advice or endorsement by Narwal</strong>. You are solely responsible for reviewing outputs, testing code, maintaining backups, and bearing the consequences of execution.</li>
+    </ul>
+  </section>
+
+  <section id="thirdparty">
+    <h2>9. Third-party services and compatibility</h2>
+    <p>Narwal interoperates with third-party platforms beyond our control, including DSH, iOS, Android, macOS/Windows/Linux, Apple App Store, GitHub, Tailscale, npm, Umeng+, Google Firebase, and your chosen AI model providers. We do not warrant uninterrupted compatibility with future releases and are not responsible for their outages, pricing changes, or terms.</p>
+  </section>
+
+  <section id="availability">
+    <h2>10. Availability and changes</h2>
+    <p>We use commercially reasonable efforts to keep our relay, billing, and push services reliable, but uninterrupted operation depends on internet connectivity, cloud infrastructure, and your own desktop availability. We may update or discontinue features for security, legal, or upstream compatibility reasons, with reasonable advance notice where changes materially impact paid subscriptions.</p>
+  </section>
+
+  <section id="warranty">
+    <h2>11. Warranties and disclaimers</h2>
+    <p>To the maximum extent permitted by law, Narwal is provided &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo;, without express, implied, or statutory warranties of merchantability, fitness for a particular purpose, accuracy, uninterrupted availability, or non-infringement.</p>
+    <p><strong>Nothing in these Terms excludes or limits mandatory consumer warranties, rights, or remedies that cannot lawfully be excluded</strong> under applicable law (including EEA/UK statutory conformity rights, the Australian Consumer Law, the New Zealand Consumer Guarantees Act, and mainland China&rsquo;s Consumer Rights Protection Law).</p>
+  </section>
+
+  <section id="liability">
+    <h2>12. Limitation of liability</h2>
+    <p>To the maximum extent permitted by law, we are not liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost profits, lost data or code, corrupted files, failed deployments, third-party API fees, or substitute service costs arising out of or relating to your use of Narwal.</p>
+    <p>To the maximum extent permitted by law, our total aggregate liability for all claims relating to Narwal in any twelve (12)-month period is limited to <strong>the greater of: (a) the total subscription fees you actually paid to us for Narwal during the twelve (12) months preceding the claim, or (b) CNY 100 (or its local currency equivalent)</strong>.</p>
+    <p><strong>Non-excludable liability preserved:</strong> Nothing in these Terms excludes or limits liability for death or personal injury caused by negligence, fraud or fraudulent misrepresentation, gross negligence or willful misconduct, or any other liability that cannot lawfully be excluded or limited under applicable law.</p>
+  </section>
+
+  <section id="indemnity">
+    <h2>13. Indemnity</h2>
+    <p>To the extent permitted by law, you agree to indemnify and hold us harmless against third-party claims, losses, and reasonable legal fees and related expenses arising from your content, your Remote Terminal commands or DSH instructions, your breach of these Terms, your unauthorized access to third-party devices or networks, or any unlawful use or infringement of third-party rights arising from your breach of these Terms (excluding claims caused by our own breach, negligence, or willful misconduct, and excluding cases where mandatory local consumer protection laws prohibit such indemnity).</p>
+  </section>
+
+  <section id="suspension">
+    <h2>14. Suspension, termination &amp; cancellation</h2>
+    <p>You may stop using Narwal at any time by revoking pairings in the desktop plugin and removing the app; if you hold an active subscription, remember to cancel auto-renewal through Apple ID Subscription Settings as described in Section 4.3.</p>
+    <p>We may suspend relay access or terminate service if you materially breach these Terms (including relay abuse), if required by law, or if we discontinue the service. Provisions that by nature should survive termination&mdash;including intellectual property, disclaimers, limitation of liability, indemnity, and governing law&mdash;survive termination.</p>
+  </section>
+
+  <section id="law">
+    <h2>15. Governing law and disputes</h2>
+    <p>These Terms are governed by the laws of mainland China, excluding conflict-of-law principles. Please email <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> first so we can resolve disputes amicably. Competent courts at the operator&rsquo;s domicile in mainland China have non-exclusive jurisdiction.</p>
+    <p><strong>Mandatory consumer protections preserved:</strong> If you are a consumer residing in the EEA, UK, Switzerland, Australia, New Zealand, Japan, South Korea, Singapore, Brazil, or another jurisdiction granting mandatory local consumer protections or local court venue, nothing in this section deprives you of those mandatory protections or your right to bring claims in your local courts.</p>
+    <p>By downloading, installing, using, or subscribing to Narwal, you accept these Terms. If you do not agree, do not install, subscribe to, or use the service.</p>
+  </section>
+
+  <section id="changes">
+    <h2>16. Changes to these terms</h2>
+    <p>We may revise these Terms as our product or applicable law evolves, updating the version and effective date at the top. For changes materially affecting your rights or paid subscriptions, we will provide at least 30 days&rsquo; advance notice in-app or on this page unless urgent legal or security reasons require shorter notice. Continued use after the effective date constitutes acceptance.</p>
+    <p>These Terms are published in English and Simplified Chinese. In the event of conflict, to the extent permitted by law, the Simplified Chinese version governs for users in mainland China and the English version governs for users outside mainland China; mandatory local rights remain unaffected.</p>
+  </section>
+
+  <section id="general">
+    <h2>17. General terms</h2>
+    <p><strong>Entire agreement:</strong> These Terms, the <a href="privacy.html">Privacy Policy</a>, the Apple Standard EULA (to the extent applicable to your App Store download), and pricing, billing period, and offer disclosures presented on the purchase or promotional redemption screen form the entire agreement between you and us.</p>
+    <p><strong>Severability:</strong> If any provision is held invalid or unenforceable, the remaining provisions remain in full force.</p>
+    <p><strong>No waiver:</strong> Failure to enforce any provision does not waive future enforcement.</p>
+    <p><strong>Force majeure:</strong> Neither party is liable for delays or failures caused by events beyond reasonable control, including network or cloud outages, natural disasters, war, or government actions.</p>
+    <p><strong>Third-party beneficiaries:</strong> Except for Apple Inc. and its subsidiaries as set out in Section 5, no third party has rights under these Terms.</p>
+  </section>
+
+  <section id="contact">
+    <h2>18. Contact</h2>
+    <ul>
+      <li><strong>Operator:</strong> Zhang Xu (张旭), individual developer, mainland China</li>
+      <li><strong>Legal &amp; Support Email:</strong> <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a></li>
+      <li><strong>ICP Filing:</strong> <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></li>
+      <li><strong>Public technical issues:</strong> <a href="https://github.com/ceasarXuu/narwal-dsh-remote/issues">GitHub Issues</a> (never post private credentials, pairing QR codes, or your Narwal ID publicly)</li>
+    </ul>
+    <p>You can reopen these Terms anytime under Settings &rarr; About, in the first-launch privacy modal, and at the bottom of the Subscription screen.</p>
+  </section>
+
+  <footer>
+    Narwal · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a><br>
+    Operator: Zhang Xu (张旭), individual developer · ICP Filing: <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a>
+  </footer>
 </main>
 </body>
 </html>
