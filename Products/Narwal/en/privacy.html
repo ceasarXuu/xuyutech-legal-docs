@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="global">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,11 @@
     * { box-sizing: border-box; }
     body { margin:0; background:var(--ground); color:var(--ink); font:16px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif; }
     main { max-width:860px; margin:auto; padding:2rem 1.2rem 4rem; overflow-wrap:anywhere; }
-    nav.top { display:flex; gap:1rem; flex-wrap:wrap; font-size:.92rem; margin-bottom:1.6rem; }
+    nav.top { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; font-size:.92rem; margin-bottom:1.6rem; }
+    .region-picker { margin-inline-start:auto; display:inline-flex; align-items:center; gap:.45rem; color:var(--muted); font-size:.86rem; }
+    .region-picker select { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:.22rem .5rem; font:inherit; cursor:pointer; }
+    html[data-region="global"] [data-region-only="china"] { display:none !important; }
+    html[data-region="china"] [data-region-only="global"] { display:none !important; }
     h1 { font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.15; letter-spacing:-.02em; margin:0 0 .5rem; }
     h2 { font-size:1.26rem; line-height:1.35; margin:2.2rem 0 .65rem; }
     h3 { font-size:1.03rem; line-height:1.4; margin:1.4rem 0 .45rem; }
@@ -35,10 +39,10 @@
 </head>
 <body>
 <main>
-  <nav class="top"><a href="../index.html">Narwal</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="../zh/privacy.html" lang="zh-CN">中文</a></nav>
+  <nav class="top"><a href="../index.html">Narwal</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="../zh/privacy.html" lang="zh-CN">中文</a><label class="region-picker"><span>Region</span><select id="region-select" aria-label="Select region"><option value="global" selected>Global</option><option value="china">China Mainland</option></select></label></nav>
   <h1>Privacy Policy</h1>
-  <p class="updated">Version 3.0 · Updated and Effective December 11, 2026</p>
-  <p class="operator">Operator / Controller: Zhang Xu (张旭), an individual developer · Contact: <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> · ICP Filing: <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></p>
+  <p class="updated">Version 3.1 · Updated and Effective December 13, 2026</p>
+  <p class="operator">Operator / Controller: Zhang Xu (张旭), an individual developer · Contact: <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a><span data-region-only="china"> · ICP Filing: <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></span></p>
   <nav class="toc" aria-label="Contents"><ol>
     <li><a href="#who">1. Who we are and what this policy covers</a></li>
     <li><a href="#data">2. Personal data we process by feature</a></li>
@@ -56,12 +60,13 @@
     <li><a href="#contact">14. Contact and complaints</a></li>
   </ol></nav>
 
-  <p style="margin-top:1.1rem;">This Privacy Policy explains what personal data Narwal processes, why we process it, where it goes, how long it is kept, and your rights under applicable laws including the EU General Data Protection Regulation (GDPR), UK GDPR, the California Consumer Privacy Act as amended by the CPRA (CCPA/CPRA), the Personal Information Protection Law of the People&rsquo;s Republic of China (PIPL), and Apple App Store Review Guidelines (including Sections 3.1.2 and 5.1.1).</p>
+  <p data-region-only="global" style="margin-top:1.1rem;">This Privacy Policy explains what personal data Narwal processes, why we process it, where it goes, how long it is kept, and your rights under applicable laws including the EU General Data Protection Regulation (GDPR), UK GDPR, the Swiss Federal Act on Data Protection (FADP), the California Consumer Privacy Act as amended by the CPRA (CCPA/CPRA), Apple App Store Review Guidelines (including Sections 3.1.2 and 5.1.1), and Google Play policies.</p>
+  <p data-region-only="china" style="margin-top:1.1rem;">This Privacy Policy explains what personal data Narwal processes, why we process it, where it goes, how long it is kept, and your rights under the Personal Information Protection Law of the People&rsquo;s Republic of China (PIPL), the Cybersecurity Law, the Data Security Law, applicable MIIT/CAC app privacy rules, and Apple App Store Review Guidelines (Sections 3.1.2 and 5.1.1).</p>
 
   <section id="who">
     <h2>1. Who we are and what this policy covers</h2>
     <p>Narwal is an independently developed third-party client for DeepSeek Harness (<strong>&ldquo;DSH&rdquo;</strong>). It consists of the Narwal mobile app (iPhone, iPad, and supported Android builds), the Narwal desktop plugin running inside your own DSH instance (macOS, Windows, or Linux), our optional end-to-end encrypted relay, subscription billing, and push gateway services, and this legal website.</p>
-    <p>Narwal is developed and operated by <strong>Zhang Xu (张旭)</strong>, an individual developer based in mainland China (ICP filing: <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a>). In this policy, &ldquo;Narwal&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, and &ldquo;our&rdquo; refer to him as the controller responsible for the processing described here.</p>
+    <p>Narwal is developed and operated by <strong>Zhang Xu (张旭)</strong>, an individual developer<span data-region-only="china"> based in mainland China (ICP filing: <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a>)</span>. In this policy, &ldquo;Narwal&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, and &ldquo;our&rdquo; refer to him as the controller responsible for the processing described here.</p>
     <p><strong>Privacy contact:</strong> <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a>. Send all privacy inquiries and rights requests (access, correction, deletion, withdrawal of consent, or deletion of pseudonymous server records) to this address. We respond in English or Simplified Chinese.</p>
     <p>This policy does not govern DSH itself, the third-party AI model providers you configure in DSH, GitHub, Tailscale, or Apple platform services. Those services are governed by their own privacy policies.</p>
     <div class="note">
@@ -81,24 +86,24 @@
     </ul>
 
     <h3>2.2 Pseudonymous install identity, subscription billing &amp; referral rewards</h3>
-    <p>To support Narwal Plus / Narwal Pro auto-renewable subscriptions, purchase restoration, device seat limits (Free: 1, Plus: 2, Pro: 10), monthly Relay traffic metering, and optional referral rewards, our billing service processes minimal <strong>pseudonymous</strong> (linkable across billing records, without collecting your real name, phone number, or email) server-side records:</p>
+    <p>To support Narwal Plus / Narwal Pro auto-renewable subscriptions, purchase restoration, device seat limits (Free: 1, Plus: 1, Pro: 10), monthly Relay traffic metering, and optional referral rewards, our billing service processes minimal <strong>pseudonymous</strong> (linkable across billing records, without collecting your real name, phone number, or email) server-side records:</p>
     <ul>
       <li>A generated installation identifier (<code>installId</code>), installation token (<code>installToken</code>), pseudonymous user identifier (<code>userId</code>), Apple <code>appAccountToken</code>, and your displayed <strong>Narwal ID</strong> in Settings &rarr; Account (an 8-hex-character identifier formatted as <code>NW-GL-XXXX-XXXX</code> or <code>NW-CN-XXXX-XXXX</code>, reflecting either your server-issued regional referral/reward code or, prior to server issuance, a local code derived from your <code>userId</code>);</li>
-      <li>Signed transaction records (JWS) from Apple StoreKit 2 and App Store Server Notifications, including transaction IDs / original transaction IDs, product ID, subscription state (trialing, active, grace, billing retry, expired, or revoked), renewal/expiration timestamps, and region prefix (we <strong>never receive your Apple ID email, name, or payment card details</strong>);</li>
+      <li>Signed transaction records (such as JWS or purchase tokens) from Apple StoreKit 2 / App Store Server Notifications<span data-region-only="global"> or Google Play Billing</span>, including transaction/order IDs, product ID, subscription state (trialing, active, grace, billing retry, expired, or revoked), renewal/expiration timestamps, and region prefix (we <strong>never receive your Apple ID / Google account email, name, or payment card details</strong>);</li>
       <li>Stable paired-desktop identifiers (<code>hostId</code> / <code>desktopId</code>) to enforce seat caps, plus monthly business-byte and total encrypted relay-byte counters (byte counts only, never content);</li>
       <li>If you participate in referral rewards or promotional vouchers, inviter/invitee code bindings, paired-desktop reward eligibility records, and voucher reservation/redemption records.</li>
     </ul>
 
-    <h3>2.3 Sessions, Remote Terminal, GitHub Projects/Issues &amp; LocalWeb preview</h3>
+    <h3>2.3 Remote Chat, Remote Terminal, Web Dev (LocalWeb), GitHub &amp; Remote File Transfer</h3>
     <ul>
-      <li><strong>AI sessions and file previews:</strong> Workspace names, prompts, AI replies, tool outputs, attachments, and file previews travel solely between your mobile device and paired desktop. The app caches only necessary thumbnails and downloaded preview files locally; session history remains on your desktop under your DSH configuration.</li>
-      <li><strong>Remote Terminal:</strong> Interactive shell / PTY sessions execute locally on your paired desktop under your OS account permissions. Terminal scrollback and agent auto-resume metadata stay on your desktop; over Relay, terminal I/O travels inside the Noise E2EE tunnel and counts toward Relay quotas.</li>
-      <li><strong>GitHub Projects / Issues and Git branch badges:</strong> Fetched directly on your desktop using your local Git or GitHub CLI (<code>gh</code>) credentials and transmitted to your phone. Narwal servers <strong>never receive or store your GitHub tokens or repository credentials</strong>.</li>
-      <li><strong>LocalWeb preview:</strong> Tunnels local desktop loopback web servers (<code>localhost</code> / <code>127.0.0.1</code>) to an in-app preview (free over LAN/Tailscale direct; Pro-exclusive and Noise E2EE-tunneled over Relay).</li>
+      <li><strong>Remote Chat and Remote File Transfer:</strong> Workspace names, prompts, AI replies, tool outputs, attachments, original images, and file previews travel solely between your mobile device and paired desktop. The app caches only necessary thumbnails and downloaded preview files locally; session history remains on your desktop under your DSH configuration.</li>
+      <li><strong>Remote Terminal:</strong> Interactive shell / PTY sessions execute locally on your paired desktop under your OS account permissions. Terminal scrollback and agent auto-resume metadata stay on your desktop; over Relay, terminal I/O travels inside the Noise E2EE tunnel and counts toward Relay business quotas.</li>
+      <li><strong>GitHub Integration and Git branch badges:</strong> Fetched directly on your desktop using your local Git or GitHub CLI (<code>gh</code>) credentials and transmitted to your phone. Narwal servers <strong>never receive or store your GitHub tokens or repository credentials</strong>.</li>
+      <li><strong>Web Dev (LocalWeb preview):</strong> Tunnels local desktop loopback web servers (<code>localhost</code> / <code>127.0.0.1</code>) to a private in-app preview (free over Wi-Fi/Tailscale direct on all plans; available over Noise E2EE Relay on Plus and Pro).</li>
     </ul>
 
-    <h3>2.4 Custom assistant (Maid / Narwal) and custom avatar</h3>
-    <p>Custom assistant preferences and avatar images or animated GIFs are stored locally on your desktop and cached locally on your mobile device. They are <strong>never uploaded to Narwal cloud servers for hosting or public sharing</strong>; over Relay, transfers occur inside the Noise E2EE tunnel.</p>
+    <h3>2.4 Custom Bot (assistant appearance) and custom avatar</h3>
+    <p>Custom Bot / assistant name, UI preferences, and avatar images or animated GIFs are stored locally on your desktop and cached locally on your mobile device. They are <strong>never uploaded to Narwal cloud servers for hosting or public sharing</strong>; over Relay, transfers occur inside the Noise E2EE tunnel.</p>
 
     <h3>2.5 On-device App Lock passcode</h3>
     <p>If you enable App Lock, your salted 6-digit PIN passcode hash is stored exclusively in on-device secure storage (iOS Keychain / Android Keystore via SecureStore) and never leaves your device. Biometric authentication (Face ID / Touch ID) is not enabled in this release; Narwal never collects or transmits biometric data.</p>
@@ -119,48 +124,49 @@
   </section>
 
   <section id="bases">
-    <h2>3. Purposes and region-specific legal bases</h2>
-    <p>Because mainland China&rsquo;s PIPL Article 13 does <strong>not</strong> include a general &ldquo;legitimate interests&rdquo; basis, the table below separates our legal bases under <strong>GDPR / UK GDPR</strong> and <strong>mainland China PIPL</strong>:</p>
+    <h2>3. Purposes and legal bases</h2>
+    <p data-region-only="global">The table below sets out our lawful bases under <strong>GDPR / UK GDPR (Article 6)</strong> for each processing purpose (switch Region to China Mainland above to view mainland China PIPL bases):</p>
+    <p data-region-only="china">Because mainland China&rsquo;s PIPL Article 13 does <strong>not</strong> include a general &ldquo;legitimate interests&rdquo; basis, the table below sets out our lawful bases under <strong>Mainland China PIPL (Article 13)</strong>:</p>
     <div class="table-wrap" role="region" aria-label="Purposes and legal bases" tabindex="0">
       <table>
         <thead>
           <tr>
             <th>Purpose</th>
             <th>Data involved</th>
-            <th>GDPR / UK GDPR legal basis (Art. 6)</th>
-            <th>Mainland China PIPL legal basis (Art. 13)</th>
+            <th data-region-only="global">GDPR / UK GDPR legal basis (Art. 6)</th>
+            <th data-region-only="china">Mainland China PIPL legal basis (Art. 13)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>Device pairing, direct transport, and E2EE Relay forwarding</td>
             <td>Local pairing credentials; pseudonymous route IDs, <code>installId</code> / <code>userId</code>, source IP (security/anti-abuse)</td>
-            <td>Performance of a contract (Art. 6(1)(b))</td>
-            <td>Necessary to conclude/perform a contract (Art. 13(2))</td>
+            <td data-region-only="global">Performance of a contract (Art. 6(1)(b))</td>
+            <td data-region-only="china">Necessary to conclude/perform a contract (Art. 13(2))</td>
           </tr>
           <tr>
             <td>Subscription verification, restore, seat caps, traffic metering &amp; referral rewards</td>
-            <td>Narwal ID / pseudonymous IDs, Apple <code>appAccountToken</code>, StoreKit signed JWS, seat IDs, byte counters, referral/voucher records</td>
-            <td>Contract &amp; legal obligation (Art. 6(1)(b), (c))</td>
-            <td>Contract necessity &amp; statutory duties/obligations (Art. 13(2), (3))</td>
+            <td>Narwal ID / pseudonymous IDs, Apple <code>appAccountToken</code>, StoreKit / Play transaction records, seat IDs, byte counters, referral/voucher records</td>
+            <td data-region-only="global">Contract &amp; legal obligation (Art. 6(1)(b), (c))</td>
+            <td data-region-only="china">Contract necessity &amp; statutory duties/obligations (Art. 13(2), (3))</td>
           </tr>
           <tr>
             <td>Delivering optional local &amp; remote push alerts (incl. Live Activities)</td>
             <td>APNs / U-Push / FCM tokens, sealed push envelopes, delivery records &amp; sanitized previews (note: on Android builds packaged with Firebase credentials, the linked FCM SDK may initialize a native token at startup independently of locale before Narwal gateway registration)</td>
-            <td>Consent (Art. 6(1)(a)), controlled via OS notification permission &amp; in-app notification controls (separate from diagnostics consent), withdrawable anytime</td>
-            <td>Explicit consent (Art. 13(1)), controlled via OS notification permission &amp; in-app notification controls (separate from diagnostics consent), withdrawable anytime</td>
+            <td data-region-only="global">Consent (Art. 6(1)(a)), controlled via OS notification permission &amp; in-app notification controls (separate from diagnostics consent), withdrawable anytime</td>
+            <td data-region-only="china">Explicit consent (Art. 13(1)), controlled via OS notification permission &amp; in-app notification controls (separate from diagnostics consent), withdrawable anytime</td>
           </tr>
           <tr>
             <td>Optional crash diagnostics, performance monitoring &amp; usage analytics</td>
             <td>Device model, OS version, crash/APM telemetry, pseudonymous instance ID, sanitized events</td>
-            <td><strong>Consent (Art. 6(1)(a))</strong>, OFF by default, toggleable anytime in Settings</td>
-            <td><strong>Explicit consent (Art. 13(1))</strong>, OFF by default, toggleable anytime in Settings</td>
+            <td data-region-only="global"><strong>Consent (Art. 6(1)(a))</strong>, OFF by default, toggleable anytime in Settings</td>
+            <td data-region-only="china"><strong>Explicit consent (Art. 13(1))</strong>, OFF by default, toggleable anytime in Settings</td>
           </tr>
           <tr>
             <td>Handling support correspondence, rights requests &amp; legal claims</td>
             <td>Email address, correspondence, voluntarily supplied Narwal ID or diagnostics</td>
-            <td>Contract, legal obligation &amp; legitimate interests (Art. 6(1)(b)/(c)/(f))</td>
-            <td>Contract necessity or statutory obligations (Art. 13(2), (3))</td>
+            <td data-region-only="global">Contract, legal obligation &amp; legitimate interests (Art. 6(1)(b)/(c)/(f))</td>
+            <td data-region-only="china">Contract necessity or statutory obligations (Art. 13(2), (3))</td>
           </tr>
         </tbody>
       </table>
@@ -197,7 +203,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <tr data-region-only="global">
             <td>Google LLC</td>
             <td>Firebase Analytics (Google Analytics for Firebase)</td>
             <td>Pseudonymous App Instance ID, device model, OS version, locale/region, sanitized lifecycle &amp; feature events; triggered only after explicit consent</td>
@@ -205,7 +211,7 @@
             <td>Outside mainland China (Non-CN) only; mutually exclusive with Umeng+; toggleable anytime in Settings</td>
             <td><a href="https://policies.google.com/privacy">Google Privacy Policy</a> · <a href="https://firebase.google.com/support/privacy">Firebase Privacy</a></td>
           </tr>
-          <tr>
+          <tr data-region-only="global">
             <td>Google LLC</td>
             <td>Firebase Crashlytics</td>
             <td>Crash stack traces, Crashlytics installation UUID, device hardware/OS state, diagnostic breadcrumbs (no session/code text); triggered only after explicit consent</td>
@@ -213,7 +219,7 @@
             <td>Outside mainland China (Non-CN) only; withdrawing consent immediately stops app-level forwarding and disables automatic collection for future events, full teardown of an active session takes effect on the next app launch, and the next non-mainland denied cold launch requests Crashlytics once to delete any previously unsent crash reports (after which subsequent denied launches do not initialize telemetry SDKs)</td>
             <td><a href="https://firebase.google.com/support/privacy">Firebase Privacy</a></td>
           </tr>
-          <tr>
+          <tr data-region-only="global">
             <td>Google LLC</td>
             <td>Firebase Cloud Messaging (FCM)</td>
             <td>FCM device push token, Firebase installation/config metadata, and delivery status; on Android builds packaged with Firebase Messaging credentials, the linked FCM SDK may perform native FCM registration/token initialization on app startup independently of runtime locale, while Narwal only registers the token with Narwal Push Gateway and dispatches task alerts after you enable notifications</td>
@@ -221,7 +227,7 @@
             <td>Android builds packaged with Firebase Messaging credentials (native SDK init is build-driven and independent of runtime locale; Narwal routes non-CN Android alerts via FCM and iOS via Apple APNs); Narwal gateway registration and alert delivery are governed by OS notification permission &amp; in-app notification controls (separate from diagnostics consent)</td>
             <td><a href="https://firebase.google.com/support/privacy">Firebase Privacy</a></td>
           </tr>
-          <tr>
+          <tr data-region-only="global">
             <td>Google LLC</td>
             <td>Google Cloud BigQuery (optional; only if Firebase export is enabled in project settings)</td>
             <td>If enabled in Google Analytics / Firebase project settings, pseudonymous event-level Firebase Analytics export records (App Instance IDs, device/OS metadata, and sanitized event parameters; no chats, code, terminal output, or plaintext identifiers)</td>
@@ -229,7 +235,15 @@
             <td>Outside mainland China (Non-CN) only, if enabled in Google Analytics / Firebase project settings; governed by user diagnostics consent; dataset region and retention window follow the project&rsquo;s configured settings</td>
             <td><a href="https://cloud.google.com/terms/cloud-privacy-notice">Google Cloud Privacy Notice</a></td>
           </tr>
-          <tr>
+          <tr data-region-only="global">
+            <td>Google LLC</td>
+            <td>Google Play Billing (Android In-App Purchases &amp; Subscriptions)</td>
+            <td>Purchase token, order ID, product ID, subscription status &amp; trial/renewal eligibility (no Google account email or payment card data shared with Narwal)</td>
+            <td>Subscription purchase, trial verification &amp; entitlement sync on Android</td>
+            <td>Global Android (Google Play) platforms</td>
+            <td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td>
+          </tr>
+          <tr data-region-only="china">
             <td>Umeng Tongxin (Beijing) Technology Co., Ltd. (友盟同欣（北京）科技有限公司) &amp; Beijing Ruixun Lingtong Technology Co., Ltd. (北京锐讯灵通科技有限公司) (Umeng+)</td>
             <td>Umeng+ U-App Analytics SDK (<code>UMCommon</code>)</td>
             <td>Device model, OS version, network type, locale, anonymous device identifier (IDFV; no IDFA), app launch &amp; basic feature events; triggered only after explicit consent</td>
@@ -237,7 +251,7 @@
             <td>Mainland China (CN) only; mutually exclusive with Firebase; toggleable anytime in Settings (stops new event forwarding immediately and prevents initialization on future cold launches)</td>
             <td><a href="https://www.umeng.com/page/policy">Umeng+ Privacy Policy</a> · <a href="https://www.umeng.com/page/tube/privacypolicy">Compliance Notice</a></td>
           </tr>
-          <tr>
+          <tr data-region-only="china">
             <td>Umeng Tongxin (Beijing) Technology Co., Ltd. (友盟同欣（北京）科技有限公司) &amp; Beijing Ruixun Lingtong Technology Co., Ltd. (北京锐讯灵通科技有限公司) (Umeng+)</td>
             <td>Umeng+ U-APM Performance Monitoring SDK (<code>UMAPM</code>)</td>
             <td>Crash/block/ANR stack traces, launch/memory/OOM metrics, network performance telemetry, WebView JS bridge &amp; page monitoring, diagnostic logs (excluding chats/code/terminal content), device model/OS/app version; triggered only after explicit consent</td>
@@ -245,7 +259,7 @@
             <td>Mainland China (CN) only; mutually exclusive with Firebase; toggleable anytime in Settings (full teardown of already-initialized native UMAPM monitors takes effect on the next app launch)</td>
             <td><a href="https://www.umeng.com/page/policy">Umeng+ Privacy Policy</a> · <a href="https://www.umeng.com/page/tube/privacypolicy">Compliance Notice</a></td>
           </tr>
-          <tr>
+          <tr data-region-only="china">
             <td>Umeng Tongxin (Beijing) Technology Co., Ltd. (友盟同欣（北京）科技有限公司) &amp; Beijing Ruixun Lingtong Technology Co., Ltd. (北京锐讯灵通科技有限公司) (Umeng+)</td>
             <td>Umeng+ U-Push Base SDK</td>
             <td>U-Push Device Token, device model, OS version, network status, delivery/click status; Narwal registers the token with our push gateway only when you enable notifications</td>
@@ -278,8 +292,8 @@
       <table>
         <thead><tr><th>Recipient / Provider</th><th>What it receives</th><th>Purpose &amp; relationship</th></tr></thead>
         <tbody>
-          <tr><td>Global Relay &amp; Billing Node (default host <code>relay-us.astropath.work</code>)</td><td>Unreadable Noise E2EE ciphertext frames and pseudonymous subscription/seat/reward/usage metadata</td><td>Encrypted off-LAN relay and billing sync for GL-routed connections</td></tr>
-          <tr><td>Mainland China Relay &amp; Billing Node (default host <code>astropath.work</code>)</td><td>Unreadable Noise E2EE ciphertext frames and pseudonymous subscription/seat/reward/usage metadata</td><td>Encrypted off-LAN relay and billing sync for CN-routed connections</td></tr>
+          <tr data-region-only="global"><td>Global Relay &amp; Billing Node (default host <code>relay-us.astropath.work</code>)</td><td>Unreadable Noise E2EE ciphertext frames and pseudonymous subscription/seat/reward/usage metadata</td><td>Encrypted off-LAN relay and billing sync for GL-routed connections</td></tr>
+          <tr data-region-only="china"><td>Mainland China Relay &amp; Billing Node (default host <code>astropath.work</code>)</td><td>Unreadable Noise E2EE ciphertext frames and pseudonymous subscription/seat/reward/usage metadata</td><td>Encrypted off-LAN relay and billing sync for CN-routed connections</td></tr>
           <tr><td>Narwal Push Gateway (selected independently by app build/region configuration)</td><td>Platform push tokens (APNs / FCM / U-Push), sealed push envelopes, delivery status records, and optional sanitized preview text</td><td>Delivering optional background task alerts and iOS Live Activity updates independently of Relay/billing routing</td></tr>
           <tr><td>GitHub (Pages, Issues &amp; user-initiated desktop GitHub API)</td><td>Website access logs; public issues you post; Projects/Issues requests using your desktop credentials</td><td>Hosting legal pages, public issue tracker, and optional desktop GitHub board sync</td></tr>
           <tr><td>npm registry</td><td>Package requests and standard network metadata</td><td>Installing and updating the Narwal desktop plugin</td></tr>
@@ -309,8 +323,8 @@
         </ul>
       </li>
       <li><strong>Push notification delivery (separate from diagnostics consent):</strong> Narwal push gateway token registration and alert dispatch (Apple APNs, Google FCM on non-CN Android, and Umeng+ U-Push base SDK on mainland China Android) are governed by <strong>OS notification permission and in-app notification controls</strong>, completely independent of opt-in diagnostics and analytics consent. On Android builds packaged with Firebase Messaging credentials, the linked Google FCM SDK may perform native FCM registration/token initialization with Firebase on app startup independently of runtime locale before Narwal gateway registration occurs.</li>
-      <li><strong>Mainland China users &amp; cross-border routing disclosures (PIPL):</strong> Under a recognized mainland China locale when both billing routing and your desktop&rsquo;s v2 Relay access grant use our domestic node (<code>astropath.work</code>, <code>NW-CN-*</code>), billing and relay metadata is processed in mainland China, consented diagnostics use domestic Umeng+ SDKs only (never Firebase/BigQuery), and mainland China Android notifications use the domestic Umeng+ U-Push base SDK. However, Narwal does not guarantee domestic-only routing in every configuration, and does not show a separate pre-connection consent popup for fallback or grant-based routing: if your desktop&rsquo;s v2 Relay grant or explicit override points overseas, or if your device uses an unrecognized or non-CN locale, Noise-encrypted frames, pseudonymous billing/routing metadata, or push requests may be transmitted to our overseas node (<code>relay-us.astropath.work</code>, operated by Zhang Xu for off-LAN relay forwarding and subscription verification) or an overseas push gateway; enabling notifications on iOS routes push tokens/alerts through Apple Inc.&rsquo;s APNs, and Android builds packaged with Firebase Messaging credentials may initiate native FCM SDK registration with Google LLC at startup independently of runtime locale. For user-initiated cross-border remote connections, overseas desktop Relay grants, and fallback billing routing, we rely on contract performance / user-initiated request where applicable and apply statutory cross-border transfer obligations under applicable mainland China law (including PIPL Articles 38&ndash;39) without asserting blanket exemptions; you may contact <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> regarding cross-border transfer rights or keep remote access strictly on local LAN/Tailscale. Direct connections to overseas AI model providers, GitHub, or Tailscale configured in your desktop DSH are direct user-initiated transmissions.</li>
-      <li><strong>Outside mainland China (EEA, UK, Switzerland, US, and global regions):</strong> Non-CN users default to <code>relay-us.astropath.work</code> for billing and relay. Separately, <strong>only if you opt in to Diagnostics &amp; Analytics</strong>, Narwal uses Google LLC&rsquo;s Firebase Analytics, Firebase Crashlytics, and (if enabled in Google Analytics/Firebase project settings) optional Google Cloud BigQuery export (which may process data in the United States or other Google Cloud regions). Separately, Narwal registers push tokens with Narwal Push Gateway <strong>only if you enable notifications</strong> (via Apple Inc.&rsquo;s APNs on Apple platforms, and Google LLC&rsquo;s FCM on non-CN Android; note that Android builds packaged with Firebase credentials may perform native FCM SDK initialization on startup). For EEA, UK, and Swiss users, applicable cross-border transfer rules include <strong>GDPR / UK GDPR</strong> and the <strong>Swiss Federal Act on Data Protection (FADP, Articles 16&ndash;17)</strong> (distinct from GDPR/UK GDPR). User-initiated cross-border remote connections, overseas desktop Relay grants, and fallback billing routing rely on contract performance / user-initiated request where applicable (without asserting blanket exemptions for all recurring flows), and where named third-party sub-processors (such as Google LLC or Apple Inc.) transfer data internationally under their own services, those providers rely on their published transfer safeguards (such as EU Standard Contractual Clauses (SCCs), the UK International Data Transfer Addendum, the Swiss FADP addendum, and applicable Data Privacy Framework certifications).</li>
+      <li data-region-only="china"><strong>Mainland China users &amp; cross-border routing disclosures (PIPL):</strong> Under a recognized mainland China locale when both billing routing and your desktop&rsquo;s v2 Relay access grant use our domestic node (<code>astropath.work</code>, <code>NW-CN-*</code>), billing and relay metadata is processed in mainland China, consented diagnostics use domestic Umeng+ SDKs only (never Firebase/BigQuery), and mainland China Android notifications use the domestic Umeng+ U-Push base SDK. However, Narwal does not guarantee domestic-only routing in every configuration, and does not show a separate pre-connection consent popup for fallback or grant-based routing: if your desktop&rsquo;s v2 Relay grant or explicit override points overseas, or if your device uses an unrecognized or non-CN locale, Noise-encrypted frames, pseudonymous billing/routing metadata, or push requests may be transmitted to our overseas node (<code>relay-us.astropath.work</code>, operated by Zhang Xu for off-LAN relay forwarding and subscription verification) or an overseas push gateway; enabling notifications on iOS routes push tokens/alerts through Apple Inc.&rsquo;s APNs, and Android builds packaged with Firebase Messaging credentials may initiate native FCM SDK registration with Google LLC at startup independently of runtime locale. For user-initiated cross-border remote connections, overseas desktop Relay grants, and fallback billing routing, we rely on contract performance / user-initiated request where applicable and apply statutory cross-border transfer obligations under applicable mainland China law (including PIPL Articles 38&ndash;39) without asserting blanket exemptions; you may contact <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> regarding cross-border transfer rights or keep remote access strictly on local LAN/Tailscale. Direct connections to overseas AI model providers, GitHub, or Tailscale configured in your desktop DSH are direct user-initiated transmissions.</li>
+      <li data-region-only="global"><strong>Outside mainland China (EEA, UK, Switzerland, US, and global regions):</strong> Non-CN users default to <code>relay-us.astropath.work</code> for billing and relay. Separately, <strong>only if you opt in to Diagnostics &amp; Analytics</strong>, Narwal uses Google LLC&rsquo;s Firebase Analytics, Firebase Crashlytics, and (if enabled in Google Analytics/Firebase project settings) optional Google Cloud BigQuery export (which may process data in the United States or other Google Cloud regions). Separately, Narwal registers push tokens with Narwal Push Gateway <strong>only if you enable notifications</strong> (via Apple Inc.&rsquo;s APNs on Apple platforms, and Google LLC&rsquo;s FCM on non-CN Android; note that Android builds packaged with Firebase credentials may perform native FCM SDK initialization on startup). For EEA, UK, and Swiss users, applicable cross-border transfer rules include <strong>GDPR / UK GDPR</strong> and the <strong>Swiss Federal Act on Data Protection (FADP, Articles 16&ndash;17)</strong> (distinct from GDPR/UK GDPR). User-initiated cross-border remote connections, overseas desktop Relay grants, and fallback billing routing rely on contract performance / user-initiated request where applicable (without asserting blanket exemptions for all recurring flows), and where named third-party sub-processors (such as Google LLC or Apple Inc.) transfer data internationally under their own services, those providers rely on their published transfer safeguards (such as EU Standard Contractual Clauses (SCCs), the UK International Data Transfer Addendum, the Swiss FADP addendum, and applicable Data Privacy Framework certifications).</li>
     </ul>
   </section>
 
@@ -326,8 +340,8 @@
           <tr><td>Pseudonymous billing, seat, usage &amp; referral/voucher records</td><td>Regional (GL or CN) billing/relay service</td><td>Retained while needed for active subscription operation, purchase restoration, anti-abuse/fraud prevention, voucher/referral accounting, and statutory recordkeeping. There is no automated self-service server erasure pipeline; you may submit an email request under Section 9, and we will handle verifiable requests in accordance with applicable law after confirming ownership (where server records are tied to Apple transaction identifiers or regional codes, additional verification may be needed, and minimal accounting or anti-abuse records required by law may be retained)</td></tr>
           <tr><td>Relayed encrypted ciphertext frames</td><td>Relay server transient memory</td><td>Forwarded in real time and immediately discarded; <strong>never persisted to disk</strong></td></tr>
           <tr><td>Push tokens, sealed push envelopes &amp; delivery logs</td><td>Push gateway service (and downstream APNs / FCM / U-Push providers)</td><td>Gateway tokens are kept until notifications are disabled, unpaired, expired, or removed upon verified request; sealed push envelopes and delivery status records are retained transiently for delivery retry/deduplication and pruned automatically after delivery or expiry. Downstream platform push providers retain tokens and delivery records under their own published retention policies</td></tr>
-          <tr><td>Firebase Analytics, Crashlytics &amp; optional BigQuery (Non-CN only)</td><td>Google LLC / Google Cloud</td><td>Firebase Analytics (GA4) event retention follows the project&rsquo;s console settings (up to 14 months); Crashlytics crash reports are retained by Google for 90 days; if BigQuery export is enabled in Google Analytics/Firebase project settings, pseudonymous event-level exports follow the project&rsquo;s configured dataset region and retention window</td></tr>
-          <tr><td>Umeng+ analytics, APM &amp; U-Push base SDK (CN only)</td><td>Umeng+ servers in mainland China</td><td>Per Umeng+&rsquo;s published privacy policy and retention rules before deletion or aggregation</td></tr>
+          <tr data-region-only="global"><td>Firebase Analytics, Crashlytics &amp; optional BigQuery (Non-CN only)</td><td>Google LLC / Google Cloud</td><td>Firebase Analytics (GA4) event retention follows the project&rsquo;s console settings (up to 14 months); Crashlytics crash reports are retained by Google for 90 days; if BigQuery export is enabled in Google Analytics/Firebase project settings, pseudonymous event-level exports follow the project&rsquo;s configured dataset region and retention window</td></tr>
+          <tr data-region-only="china"><td>Umeng+ analytics, APM &amp; U-Push base SDK (CN only)</td><td>Umeng+ servers in mainland China</td><td>Per Umeng+&rsquo;s published privacy policy and retention rules before deletion or aggregation</td></tr>
           <tr><td>Support &amp; privacy correspondence</td><td>Support mailbox provider</td><td>Retained only as long as reasonably necessary to resolve and follow up on your inquiry or rights request and to meet applicable legal or recordkeeping obligations</td></tr>
         </tbody>
       </table>
@@ -347,7 +361,8 @@
   <section id="rights">
     <h2>9. Your privacy rights and how to exercise them</h2>
     <p>Depending on your jurisdiction, you have rights to be informed, access and copy your data, correct inaccuracies, request deletion, withdraw consent, restrict or object to processing, request data portability, and ask us to explain our processing rules. Email <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> to exercise any right.</p>
-    <p>We respond within statutory deadlines: <strong>1 month</strong> under GDPR / UK GDPR, <strong>45 days</strong> under CCPA/CPRA, and <strong>15 working days</strong> under mainland China&rsquo;s PIPL.</p>
+    <p data-region-only="global">We respond within statutory deadlines: <strong>1 month</strong> under GDPR / UK GDPR and <strong>45 days</strong> under CCPA/CPRA.</p>
+    <p data-region-only="china">We respond within statutory deadlines: <strong>15 working days</strong> under mainland China&rsquo;s PIPL.</p>
 
     <h3>9.1 Self-service controls, withdrawing consent &amp; requesting deletion of server records</h3>
     <ul>
@@ -359,16 +374,17 @@
 
     <h3>9.2 Supervisory authorities</h3>
     <ul>
-      <li><strong>EEA, UK &amp; Switzerland:</strong> <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">EDPB member authorities</a> or the UK <a href="https://ico.org.uk/make-a-complaint/">ICO</a>.</li>
-      <li><strong>California (CCPA/CPRA):</strong> <a href="https://cppa.ca.gov/">California Privacy Protection Agency (CPPA)</a> (we never sell personal information or share it for cross-context behavioral advertising).</li>
-      <li><strong>Mainland China (PIPL):</strong> Cyberspace Administration of China (CAC), MIIT, or other competent regulators.</li>
-      <li><strong>Japan, South Korea, Australia, New Zealand, Singapore &amp; Brazil:</strong> We honor equivalent statutory rights under APPI, PIPA, Privacy Acts, PDPA, and LGPD.</li>
+      <li data-region-only="global"><strong>EEA, UK &amp; Switzerland:</strong> <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">EDPB member authorities</a> or the UK <a href="https://ico.org.uk/make-a-complaint/">ICO</a>.</li>
+      <li data-region-only="global"><strong>California (CCPA/CPRA):</strong> <a href="https://cppa.ca.gov/">California Privacy Protection Agency (CPPA)</a> (we never sell personal information or share it for cross-context behavioral advertising).</li>
+      <li data-region-only="china"><strong>Mainland China (PIPL):</strong> Cyberspace Administration of China (CAC), MIIT, or other competent regulators.</li>
+      <li data-region-only="global"><strong>Japan, South Korea, Australia, New Zealand, Singapore &amp; Brazil:</strong> We honor equivalent statutory rights under APPI, PIPA, Privacy Acts, PDPA, and LGPD.</li>
     </ul>
   </section>
 
   <section id="children">
     <h2>10. Children and minors</h2>
-    <p>Narwal is a developer productivity tool not directed to children. You must be at least <strong>16 years old</strong> in the EEA and UK, at least <strong>14 years old</strong> in mainland China (without explicit parental/guardian consent under PIPL and China&rsquo;s child online privacy rules), and at least <strong>13 years old</strong> elsewhere (or the higher digital consent age under your local law). If a parent or guardian believes a child used Narwal without consent, email <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> and we will promptly delete any related records.</p>
+    <p data-region-only="global">Narwal is a developer productivity tool not directed to children. You must be at least <strong>16 years old</strong> in the EEA and UK, and at least <strong>13 years old</strong> elsewhere (or the higher digital consent age under your local law). If a parent or guardian believes a child used Narwal without consent, email <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> and we will promptly delete any related records.</p>
+    <p data-region-only="china">Narwal is a developer productivity tool not directed to children. You must be at least <strong>14 years old</strong> in mainland China (without explicit parental/guardian consent under PIPL and China&rsquo;s child online privacy rules, and guardian consent is required for paid purchases by minors under 18). If a parent or guardian believes a child used Narwal without consent, email <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> and we will promptly delete any related records.</p>
   </section>
 
   <section id="cookies">
@@ -390,18 +406,51 @@
   <section id="contact">
     <h2>14. Contact and complaints</h2>
     <ul>
-      <li><strong>Operator:</strong> Zhang Xu (张旭), individual developer, mainland China</li>
+      <li><strong>Operator:</strong> Zhang Xu (张旭), individual developer</li>
       <li><strong>Privacy &amp; Support Email:</strong> <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a></li>
-      <li><strong>ICP Filing:</strong> <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></li>
+      <li data-region-only="china"><strong>ICP Filing:</strong> <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></li>
       <li><strong>Public technical issues:</strong> <a href="https://github.com/ceasarXuu/narwal-dsh-remote/issues">GitHub Issues</a> (never post personal info, pairing QR codes, keys, or your Narwal ID publicly)</li>
     </ul>
     <p>You can reopen this Privacy Policy anytime under Settings &rarr; About, in the first-launch privacy modal, and at the bottom of the Subscription screen.</p>
   </section>
 
   <footer>
-    Narwal · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a><br>
-    Operator: Zhang Xu (张旭), individual developer · ICP Filing: <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a>
+    Narwal · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a><span data-region-only="china"><br>
+    Operator: Zhang Xu (张旭), individual developer · ICP Filing: <a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></span>
   </footer>
 </main>
+<script>
+(() => {
+  const html = document.documentElement;
+  const select = document.getElementById('region-select');
+  if (!select) return;
+  const valid = v => v === 'china' || v === 'global';
+  const params = new URLSearchParams(location.search);
+  const paramRegion = params.get('region');
+  const syncNav = r => {
+    document.querySelectorAll('nav.top a[href], footer a[href]').forEach(a => {
+      const raw = a.getAttribute('href') || '';
+      if (!raw.endsWith('.html') && !raw.includes('.html?')) return;
+      const base = raw.split('?')[0];
+      if (base.endsWith('index.html')) return;
+      a.setAttribute('href', `${base}?region=${r}`);
+    });
+  };
+  const apply = (r, pushUrl) => {
+    if (!valid(r)) return;
+    html.dataset.region = r;
+    select.value = r;
+    syncNav(r);
+    if (pushUrl) {
+      const next = new URL(location.href);
+      next.searchParams.set('region', r);
+      history.replaceState(null, '', next.toString());
+    }
+  };
+  if (valid(paramRegion)) apply(paramRegion, false);
+  else syncNav(html.dataset.region || select.value);
+  select.addEventListener('change', () => apply(select.value, true));
+})();
+</script>
 </body>
 </html>

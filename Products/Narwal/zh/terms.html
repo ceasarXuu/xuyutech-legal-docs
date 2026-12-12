@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-region="china">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,11 @@
     * { box-sizing: border-box; }
     body { margin:0; background:var(--ground); color:var(--ink); font:16px/1.68 system-ui,-apple-system,"PingFang SC","Segoe UI",sans-serif; }
     main { max-width:860px; margin:auto; padding:2rem 1.2rem 4rem; overflow-wrap:anywhere; }
-    nav.top { display:flex; gap:1rem; flex-wrap:wrap; font-size:.92rem; margin-bottom:1.6rem; }
+    nav.top { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; font-size:.92rem; margin-bottom:1.6rem; }
+    .region-picker { margin-inline-start:auto; display:inline-flex; align-items:center; gap:.45rem; color:var(--muted); font-size:.86rem; }
+    .region-picker select { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:.22rem .5rem; font:inherit; cursor:pointer; }
+    html[data-region="global"] [data-region-only="china"] { display:none !important; }
+    html[data-region="china"] [data-region-only="global"] { display:none !important; }
     h1 { font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.15; letter-spacing:-.02em; margin:0 0 .5rem; }
     h2 { font-size:1.26rem; line-height:1.35; margin:2.2rem 0 .65rem; }
     h3 { font-size:1.03rem; line-height:1.4; margin:1.4rem 0 .45rem; }
@@ -35,10 +39,10 @@
 </head>
 <body>
 <main>
-  <nav class="top"><a href="../index.html">Narwal</a><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a><a href="../en/terms.html" lang="en">English</a></nav>
+  <nav class="top"><a href="../index.html">Narwal</a><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a><a href="../en/terms.html" lang="en">English</a><label class="region-picker"><span>地区</span><select id="region-select" aria-label="选择地区"><option value="china" selected>中国大陆</option><option value="global">全球</option></select></label></nav>
   <h1>服务条款</h1>
-  <p class="updated">版本 3.0 · 更新日期与生效日期：2026 年 12 月 11 日</p>
-  <p class="operator">运营者：张旭（个人开发者） · 联系邮箱：<a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> · 备案号：<a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></p>
+  <p class="updated">版本 3.1 · 更新日期与生效日期：2026 年 12 月 13 日</p>
+  <p class="operator">运营者：张旭（个人开发者） · 联系邮箱：<a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a><span data-region-only="china"> · 备案号：<a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></span></p>
   <nav class="toc" aria-label="目录"><ol>
     <li><a href="#service">一、服务内容与产品范围</a></li>
     <li><a href="#eligibility">二、使用资格</a></li>
@@ -64,21 +68,24 @@
 
   <section id="service">
     <h2>一、服务内容与产品范围</h2>
-    <p>Narwal 是独立开发的 DeepSeek Harness（以下简称 <strong>DSH</strong>）第三方移动与桌面协同客户端。通过配对移动设备与运行在你本人电脑（macOS / Windows / Linux）上的 DSH 及 Narwal 插件，你可以使用以下功能：</p>
+    <p>Narwal 是独立开发的 DeepSeek Harness（以下简称 <strong>DSH</strong>）第三方移动与桌面协同客户端。通过配对移动设备与运行在你本人电脑（macOS / Windows / Linux）上的 DSH 及 Narwal 插件，你可以使用以下功能；各功能的定义、计费边界与使用前提如下：</p>
     <ul>
-      <li><strong>局域网 / Tailscale 直连与端到端加密远程中继：</strong>在同 Wi-Fi 或自建 Tailscale 私网下免费无限直连；订阅付费方案后可通过 v2 Noise 协议端到端加密中继在离网环境下远程连接电脑（注：历史遗留的 v1 局域网配对使用明文 <code>ws://</code>，建议重新扫码升级为 v2 Noise 加密配对）。</li>
-      <li><strong>AI 会话协同、文件预览与任务提醒：</strong>浏览会话、发送提示词、回复 Agent 提问、传输图片/附件、接收本地或远程任务提醒。</li>
-      <li><strong>远程终端（Remote Terminal）：</strong>在移动端交互访问运行于你本人桌面上的本地 Shell / PTY 终端。</li>
-      <li><strong>GitHub Projects / Issues 联动与分支徽章：</strong>通过你本机桌面已配置的 Git 与 GitHub CLI（<code>gh</code>）读取仓库分支及项目看板/议题。</li>
-      <li><strong>LocalWeb 本地网页预览：</strong>将桌面本地回环开发服务器（<code>localhost</code>）安全隧道预览至移动设备（直连免费，经中继预览为 Pro 专属）。</li>
-      <li><strong>自定义助手（Maid / Narwal）与本地应用锁（App Lock）：</strong>本地化助手形象设置及保存在设备本地安全存储中的 6 位数字 PIN 密码锁定保护。</li>
+      <li><strong>1. 远程对话（不限流量）：</strong>在已配对的手机与电脑 DSH 之间浏览历史会话、发送文字提示词、回复 Agent 提问、接收任务提醒及查看 640px 预览缩略图。<br><em>范围与说明：</em>在同 Wi-Fi 或自建 Tailscale 直连下，全档位免费不限；订阅 Plus / Pro 经离网中继使用时，文字对话与 640px 缩略图<strong>不计入月度业务流量额度（500 MB / 2 GB）</strong>，但仍计入第 4.5 节所述公共中继全隧道防滥用总上限（Plus 3 GB/月、Pro 8 GB/月）。本功能仅提供客户端交互界面，<strong>不包含任何大语言模型 API 费用或模型 Token 额度</strong>，且需要你本人的桌面电脑与 DSH 保持开机在线。</li>
+      <li><strong>2. 端到端加密：</strong>采用 v2 Noise 协议在你的移动设备与桌面设备之间建立端到端加密通道，中继服务器仅转发不可读的密文数据，无法查看你的提示词、代码、终端输出或文件内容。<br><em>范围与说明：</em>仅适用于 v2 加密配对（历史遗留的 v1 局域网配对使用明文 <code>ws://</code>，建议重新扫码升级为 v2 加密配对）；端到端加密保护手机与电脑之间的传输链路，<strong>不涵盖</strong>设备本地未加密存储的数据，亦<strong>不涵盖</strong>你桌面端 DSH 与第三方模型服务商、GitHub 或其他外部服务之间的通信链路。</li>
+      <li><strong>3. 自定义 Bot：</strong>支持在客户端自定义助手（Maid / Narwal）的名称、头像与交互外观等个性化配置。<br><em>范围与说明：</em>属于客户端与本地配对环境的个性化展示设置，<strong>不提供云端托管机器人、独立云端 Agent 运行环境，也不提供私有大模型训练或托管服务</strong>。</li>
+      <li><strong>4. 远程终端：</strong>在移动端交互访问运行于你本人桌面上的本地 Shell / PTY 终端及命令行 Agent TUI。<br><em>范围与说明：</em>全档位均支持同 Wi-Fi / Tailscale 免费无限直连；离网经中继访问需订阅 Plus 或 Pro，且<strong>经中继产生的终端 I/O 流量计入月度业务额度与隧道防滥用总上限</strong>。远程终端输入的命令以你桌面操作系统账户的实际权限直接运行，风险与责任详见第 8 条。</li>
+      <li><strong>5. Web Dev（LocalWeb 本地网页预览）：</strong>将运行于你本人桌面本地回环地址（<code>localhost</code>）的开发服务器网页通过安全隧道预览至 Narwal 移动端。<br><em>范围与说明：</em>全档位均支持同 Wi-Fi / Tailscale 免费无限直连预览；离网经中继预览需订阅 Plus 或 Pro，且<strong>经中继传输的页面与静态资源计入月度业务额度与隧道防滥用总上限</strong>。本功能仅限你本人私有开发调试预览，<strong>并非公网网站托管、固定域名发布、CDN 加速或面向第三方访客开放的公网反向代理服务</strong>。</li>
+      <li><strong>6. GitHub 联动：</strong>通过你本机桌面已安装并自行登录授权的 Git 与 GitHub CLI（<code>gh</code>），读取本地仓库分支徽章，并查看或协作处理 GitHub Projects 看板与关联 Issue。<br><em>范围与说明：</em>全档位开放（直连免费，离网经中继需订阅 Plus 或 Pro）。Narwal 服务器<strong>不代存</strong>你的 GitHub 账号凭据或访问令牌，功能可用性取决于你本机的 <code>git</code> / <code>gh</code> 登录授权状态以及 GitHub 自身服务与接口限流政策。</li>
+      <li><strong>7. 远程文件传输（消耗流量）：</strong>在已配对的移动设备与桌面设备之间上传、发送或下载文件、附件与原图。<br><em>范围与说明：</em>在同 Wi-Fi / Tailscale 直连下全档位免费不限；离网经中继传输需订阅 Plus 或 Pro，且<strong>文件、附件与原图均计入月度业务流量额度（Plus 500 MB/月、Pro 2 GB/月）及隧道防滥用总上限</strong>。当月业务额度耗尽后，中继文件传输将暂停直至下月 UTC 重置或升级更高档位（同 Wi-Fi / Tailscale 直连传输始终不受影响）。</li>
+      <li><strong>8. Tailscale（自建私网直连支持）：</strong>支持通过你自行部署与登录的 Tailscale 私有组网（Tailscale IP 或 MagicDNS）与配对桌面建立直连；该链路按直连处理，全档位（含 Free）免费可用且不消耗 Narwal 中继额度。<br><em>范围与说明：</em>Tailscale 为独立第三方网络服务，<strong>不包含在 Narwal 订阅费用或服务承诺中</strong>，需用户自行注册、安装、配置并维护；Narwal 不对 Tailscale 的连通性、政策调整或服务中断承担责任。</li>
     </ul>
-    <p><strong>Narwal 与 DeepSeek 无任何隶属、合作、认可或赞助关系。</strong>DeepSeek Harness、DeepSeek、Apple、Tailscale、GitHub、Google、友盟+ 等名称与商标均归各自权利人所有，仅用于说明兼容性或集成关系。</p>
+    <p>此外，Narwal 还提供保存于设备本地安全存储中的 6 位数字 PIN <strong>本地应用锁（App Lock）</strong>等辅助功能。<strong>Narwal 与 DeepSeek 无任何隶属、合作、认可或赞助关系。</strong>DeepSeek Harness、DeepSeek、Apple、Tailscale、GitHub、Google<span data-region-only="china">、友盟+</span> 等名称与商标均归各自权利人所有，仅用于说明兼容性或集成关系。</p>
   </section>
 
   <section id="eligibility">
     <h2>二、使用资格</h2>
-    <p>你确认自己具有订立本协议的相应民事行为能力：在中国内地需年满 14 周岁（未满 18 周岁进行付费订阅须经法定监护人同意）；在欧洲经济区和英国需年满 16 周岁；在美国及其他地区需年满 13 周岁或当地法律规定的更高数字服务同意年龄。如你代表企业或组织使用 Narwal，你确认有权代表该组织接受本条款。</p>
+    <p data-region-only="china">你确认自己具有订立本协议的相应民事行为能力：在中国内地使用本服务须年满 14 周岁（未满 18 周岁进行付费订阅须经法定监护人同意）。如你代表企业或组织使用 Narwal，你确认有权代表该组织接受本条款。</p>
+    <p data-region-only="global">你确认自己具有订立本协议的相应民事行为能力：在欧洲经济区和英国须年满 16 周岁；在美国及其他适用地区须年满 13 周岁或当地法律规定的更高数字服务同意年龄。如你代表企业或组织使用 Narwal，你确认有权代表该组织接受本条款。</p>
     <p>你须自行遵守雇主或组织关于远程访问工作电脑、源代码、内网服务的内部合规政策，以及适用的出口管制与制裁法律法规。</p>
   </section>
 
@@ -90,46 +97,48 @@
 
   <section id="subscriptions">
     <h2>四、自动续期订阅、免费试用与流量额度规则</h2>
-    <p>本节条款依据 <strong>Apple App Store 审核指南第 3.1.2 条</strong> 及适用消费者保护法律法规制定，适用于所有通过 Apple App Store（或未来支持的官方应用商店）购买的 Narwal 付费订阅。</p>
+    <p data-region-only="china">本节条款依据 <strong>Apple App Store 审核指南第 3.1.2 条</strong> 及适用消费者保护法律法规制定，适用于通过 Apple App Store 购买的 Narwal 付费订阅。</p>
+    <p data-region-only="global">本节条款依据 <strong>Apple App Store 审核指南第 3.1.2 条</strong>、<strong>Google Play 订阅政策</strong>及适用消费者保护法律法规制定，适用于通过 Apple App Store 或 Google Play 购买的 Narwal 付费订阅。</p>
 
     <h3>4.1 免费版与订阅档位</h3>
     <div class="table-wrap" role="region" aria-label="方案对比表" tabindex="0">
       <table>
         <thead><tr><th>方案</th><th>可配对桌面设备</th><th>核心权益与中继额度</th></tr></thead>
         <tbody>
-          <tr><td>Free（免费版）</td><td>1 台电脑</td><td>同 Wi-Fi / Tailscale 免费无限直连（含本地文件传输、LocalWeb 直连预览、本地 Git 分支徽章），不含离网中继、远程终端与 GitHub 看板</td></tr>
-          <tr><td>Narwal Plus（月度自动续期）</td><td>最多 2 台电脑</td><td>离网端到端加密中继、远程终端、GitHub Projects/Issues 看板；每月 <strong>500 MB</strong> 中继业务文件/原图/终端额度（加密文字聊天与 640px 缩略图不计入业务额度），并设每月 <strong>3 GB</strong> 中继总密文隧道防滥用上限（触及该上限将暂停包括文字聊天在内的全部中继流量）</td></tr>
-          <tr><td>Narwal Pro（月度自动续期）</td><td>最多 10 台电脑</td><td>包含 Plus 全部能力、Pro 专属经中继远程预览 LocalWeb；每月 <strong>2 GB</strong> 中继业务文件/原图/终端/远程预览额度（文字聊天与 640px 缩略图不计入业务额度），并设每月 <strong>8 GB</strong> 中继总密文隧道防滥用上限（触及该上限将暂停包括文字聊天在内的全部中继流量）</td></tr>
+          <tr><td>Free（免费版）</td><td>1 台电脑</td><td>全功能开放（含远程对话、端到端加密、自定义 Bot、远程终端、Web Dev、GitHub 联动、本地文件传输与 Tailscale 直连），支持同 Wi-Fi / Tailscale 免费无限直连；不含离网中继</td></tr>
+          <tr><td>Narwal Plus（月度自动续期）</td><td>1 台电脑</td><td>包含 Free 全部功能及离网端到端加密中继；每月 <strong>500 MB</strong> 中继业务额度（覆盖远程文件传输、原图、远程终端 I/O 与经中继的 Web Dev 预览；远程对话文字与 640px 缩略图不计入业务额度），并设每月 <strong>3 GB</strong> 中继总密文隧道防滥用上限（触及该上限将暂停包括文字对话在内的全部中继流量）</td></tr>
+          <tr><td>Narwal Pro（月度自动续期）</td><td>最多 10 台电脑</td><td>包含 Plus 全部功能；每月 <strong>2 GB</strong> 中继业务额度（口径同上），并设每月 <strong>8 GB</strong> 中继总密文隧道防滥用上限（触及该上限将暂停包括文字对话在内的全部中继流量）</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:.8rem;"><strong>先展示价格与优惠条款后购买：</strong>无论是应用内订阅页面还是促销奖励/优惠券兑换流程（如「设置 → 账户」中的奖励兑换），在成功拉取并清晰展示所选方案的当地货币续费价格、按月计费周期以及适用的推介优惠或促销优惠条款之前，购买或兑换确认入口均保持受控状态，不会提前拉起 StoreKit 支付确认。未来若新增年度订阅或其他计费周期，其确切价格、周期与续费规则亦将在确认前清晰展示。</p>
+    <p style="margin-top:.8rem;"><strong>先展示价格与优惠条款后购买：</strong>无论是应用内订阅页面还是促销奖励/优惠券兑换流程（如「设置 → 账户」中的奖励兑换），在成功拉取并清晰展示所选方案的当地货币续费价格、按月计费周期以及适用的推介优惠或促销优惠条款之前，购买或兑换确认入口均保持受控状态，不会提前拉起商店支付确认。未来若新增年度订阅或其他计费周期，其确切价格、周期与续费规则亦将在确认前清晰展示。</p>
 
     <h3>4.2 免费试用、推介优惠与促销兑换券</h3>
     <ul>
-      <li><strong>7 天免费试用仅适用于符合 Apple App Store 推介优惠资格且此前从未订阅过 Narwal 的首次 Narwal Plus 订阅用户</strong>（Narwal Pro 不提供 7 天免费试用；若当期另设推介优惠以购买页展示为准）。</li>
-      <li>试用资格由 Apple App Store 及你的历史订阅状态共同核验；已开通或曾开通过会员的用户不再享有免费试用。</li>
-      <li>除非你在 7 天免费试用期结束前<strong>至少提前 24 小时</strong>取消订阅，否则试用期满时将自动转为按月付费订阅，并按购买页所展示的当地货币月费价格从你的 Apple ID 账户扣款。</li>
-      <li><strong>邀请奖励与促销兑换券优惠：</strong>如你通过 Apple App Store 促销优惠兑换邀请奖励券或促销兑换券，页面会在拉起 StoreKit 支付确认前展示适用的促销优惠条款、优惠期满后的常规按月续费价格及计费周期；优惠期满后订阅将按所示常规月费自动续期，除非你至少提前 24 小时取消。</li>
-      <li>若你在免费试用期尚未结束前主动升级至更高方案或变更套餐，未使用的免费试用部分将按 Apple 规则自动作废（如适用）。</li>
+      <li><strong>7 天免费试用仅适用于符合商店推介优惠资格且此前从未订阅过 Narwal 的首次 Narwal Plus 订阅用户</strong>（Narwal Pro 不提供 7 天免费试用；若当期另设推介优惠以购买页展示为准）。</li>
+      <li>试用资格由对应应用商店（Apple App Store<span data-region-only="global"> 或 Google Play</span>）及你的历史订阅状态共同核验；已开通或曾开通过会员的用户不再享有免费试用。</li>
+      <li>除非你在 7 天免费试用期结束前<strong>至少提前 24 小时</strong>取消订阅，否则试用期满时将自动转为按月付费订阅，并按购买页所展示的当地货币月费价格从你的商店账户扣款。</li>
+      <li><strong>邀请奖励与促销兑换券优惠：</strong>如你通过商店促销优惠兑换邀请奖励券或促销兑换券，页面会在拉起支付确认前展示适用的促销优惠条款、优惠期满后的常规按月续费价格及计费周期；优惠期满后订阅将按所示常规月费自动续期，除非你至少提前 24 小时取消。</li>
+      <li>若你在免费试用期尚未结束前主动升级至更高方案或变更套餐，未使用的免费试用部分将按平台规则自动作废（如适用）。</li>
     </ul>
 
     <h3>4.3 付款、自动续期、续费状态展示与取消方式</h3>
     <ul>
-      <li><strong>付款扣费：</strong>确认购买后（或免费试用期满转为正式订阅时），费用将直接记入你的 Apple ID 账户。</li>
-      <li><strong>自动续期：</strong>订阅将在每个计费周期结束前<strong>自动续期</strong>，除非你在当前周期结束前<strong>至少提前 24 小时</strong>关闭自动续订。你的 Apple ID 账户将在当前周期结束前的 24 小时内按购买页所示所选方案价格被收取下一周期续费。</li>
-      <li><strong>续费状态展示与账单通知说明：</strong>Narwal 会在 App 的<strong>「设置 → 订阅」</strong>页面持续展示你当前的订阅状态以及已知的下次续费或到期日期，并提供直达 Apple 订阅管理页的快捷入口，方便你随时在当前周期结束前至少 24 小时取消自动续期。任何平台级的扣费、账单或续费通知均以 Apple App Store 规则及你的 Apple ID / 系统通知设置为准（Narwal 不独立发送亦不承诺 Apple 会就常规按月自动续期——包括中国内地商店——另行发送提前续费提醒通知）。</li>
-      <li><strong>管理与取消：</strong>购买后你可随时前往 iPhone / iPad 的<strong>「系统设置 → Apple ID → 订阅」</strong>或访问 <a href="https://apps.apple.com/account/subscriptions">App Store 订阅管理页面</a>（亦可从 Narwal 订阅页底部点击「管理订阅」）管理或取消订阅。<strong>仅卸载 App、撤销桌面配对或删除本地数据不会取消你在 Apple App Store 的自动续期订阅。</strong></li>
-      <li><strong>恢复购买：</strong>更换设备或重装 App 后，你可在订阅页点击「恢复购买」，通过同一 Apple ID 重新同步有效订阅权益。</li>
+      <li><strong>付款扣费：</strong>确认购买后（或免费试用期满转为正式订阅时），费用将直接记入你的 Apple ID 账户<span data-region-only="global">（Android 端为 Google Play 账户）</span>。</li>
+      <li><strong>自动续期：</strong>订阅将在每个计费周期结束前<strong>自动续期</strong>，除非你在当前周期结束前<strong>至少提前 24 小时</strong>关闭自动续订。你的商店账户将在当前周期结束前的 24 小时内按购买页所示所选方案价格被收取下一周期续费。</li>
+      <li><strong>续费状态展示与账单通知说明：</strong>Narwal 会在 App 的<strong>「设置 → 订阅」</strong>页面持续展示你当前的订阅状态以及已知的下次续费或到期日期，并提供直达订阅管理页的快捷入口，方便你随时在当前周期结束前至少 24 小时取消自动续期。平台级的扣费、账单或续费通知以对应应用商店规则及你的系统账户通知设置为准<span data-region-only="china">（Narwal 不独立发送亦不承诺 Apple 会就常规按月自动续期——包括中国内地商店——另行发送提前续费提醒通知）</span>。</li>
+      <li><strong>管理与取消：</strong>购买后你可随时前往 iPhone / iPad 的<strong>「系统设置 → Apple ID → 订阅」</strong>或访问 <a href="https://apps.apple.com/account/subscriptions">App Store 订阅管理页面</a><span data-region-only="global">，或前往 <a href="https://play.google.com/store/account/subscriptions">Google Play 订阅管理</a></span>（亦可从 Narwal 订阅页底部点击「管理订阅」）管理或取消订阅。<strong>仅卸载 App、撤销桌面配对或删除本地数据不会取消你在应用商店的自动续期订阅。</strong></li>
+      <li><strong>恢复购买：</strong>更换设备或重装 App 后，你可在订阅页点击「恢复购买」，通过同一 Apple ID<span data-region-only="global"> 或 Google 账号</span>重新同步有效订阅权益。</li>
     </ul>
 
     <h3>4.4 退款与计费争议</h3>
-    <p>通过 Apple App Store 完成的所有订阅扣款、税费核算与退款申请均由 Apple 直接处理并受 Apple 媒体服务条款约束。如需申请退款，请通过 Apple 官方通道 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> 提交申请，运营者无法直接代为操作 Apple 账单退款。</p>
+    <p data-region-only="china">通过 Apple App Store 完成的所有订阅扣款、税费核算与退款申请均由 Apple 直接处理并受 Apple 媒体服务条款约束。如需申请退款，请通过 Apple 官方通道 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> 提交申请，运营者无法直接代为操作 Apple 账单退款。</p>
+    <p data-region-only="global">通过 Apple App Store 或 Google Play 完成的订阅扣款、税费核算与退款申请均受对应应用商店服务条款约束。Apple 订阅退款请通过 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> 提交申请；Google Play 订阅退款请通过 <a href="https://support.google.com/googleplay/workflow/9813244">Google Play 退款支持页面</a> 处理，运营者无法直接代为操作商店账单退款。</p>
 
     <h3>4.5 中继流量额度、隧道防滥用上限、重置周期与升档规则</h3>
     <ul>
-      <li><strong>业务额度（Plus 500 MB/月、Pro 2 GB/月）：</strong>用于计量经中继传输的附件、原图、远程终端 I/O 与经中继的 LocalWeb 预览；正常文字对话与 640px 缩略图不计入业务额度。业务额度用尽后，中继文件/原图/远程预览将暂停，而文字聊天与局域网/Tailscale 直连不受影响。</li>
-      <li><strong>中继总密文隧道防滥用上限（Plus 3 GB/月、Pro 8 GB/月）：</strong>为保护公共中继基础设施防止自动化脚本或异常流量滥用，系统同时统计全通道加密密文总字节数。<strong>一旦触及该隧道总上限，该账号在当期内的全部中继连接（含文字聊天）将被暂停</strong>直至下一周期重置或升级至更高档位；局域网 / Tailscale 直连仍可正常无限使用。</li>
+      <li><strong>业务额度（Plus 500 MB/月、Pro 2 GB/月）与界面标注说明：</strong>订阅页中标注的<strong>“远程对话（不限流量）”</strong>是指经中继传输的文字对话与 640px 缩略图<strong>不计入月度业务额度</strong>，但仍适用下方所述全隧道防滥用总上限；订阅页中标注的<strong>“远程文件传输（消耗流量）”</strong>，以及经中继传输的远程终端 I/O 与 Web Dev 预览，均<strong>计入月度业务额度</strong>与全隧道防滥用总上限。业务额度用尽后，中继文件/原图/终端/Web Dev 远程传输将暂停，而文字对话与同 Wi-Fi / Tailscale 直连不受影响。</li>
+      <li><strong>中继总密文隧道防滥用上限（Plus 3 GB/月、Pro 8 GB/月）：</strong>为保护公共中继基础设施防止自动化脚本或异常流量滥用，系统同时统计全通道加密密文总字节数。<strong>一旦触及该隧道总上限，该账号在当期内的全部中继连接（含文字对话）将被暂停</strong>直至下一周期重置或升级至更高档位；同 Wi-Fi / Tailscale 直连仍可正常无限使用。</li>
       <li><strong>重置周期与试用窗口：</strong>付费正式订阅的月度额度按 <strong>UTC 自然月</strong>自动重置；Plus 7 天免费试用期间使用独立的试用额度窗口，转为正式付费后进入正式月度窗口。</li>
       <li><strong>同窗口升级保留已用额度：</strong>在同一计费窗口内从 Plus 升级至 Pro 时，系统<strong>保留当期已消耗的字节用量</strong>并立即将剩余可用上限扩展至 Pro 额度（例如当期已用 400 MB 升至 Pro 后，剩余可用业务额度为 1.6 GB）。</li>
       <li><strong>降级/到期席位收敛：</strong>若订阅到期或降级导致已配对电脑数量超过当前方案上限，超出上限的设备将被暂停远程连接（<strong>不会删除你本地的配对配置</strong>），直至你重新升级订阅或手动移除多余设备。</li>
@@ -176,7 +185,7 @@
 
   <section id="thirdparty">
     <h2>九、第三方服务与兼容性</h2>
-    <p>Narwal 依赖并协同运行于我们无法控制的第三方软件与平台，包括 DSH、iOS、Android、macOS/Windows/Linux、Apple App Store、GitHub、Tailscale、npm、友盟+、Google Firebase 及你自选的 AI 模型服务商。我们不保证上述第三方未来版本始终兼容，也不对其服务中断、政策变更、数据实践或收费调整承担责任。</p>
+    <p>Narwal 依赖并协同运行于我们无法控制的第三方软件与平台，包括 DSH、iOS、Android、macOS/Windows/Linux、Apple App Store、<span data-region-only="global">Google Play、</span>GitHub、Tailscale、npm<span data-region-only="china">、友盟+</span><span data-region-only="global">、Google Firebase</span> 及你自选的 AI 模型服务商。我们不保证上述第三方未来版本始终兼容，也不对其服务中断、政策变更、数据实践或收费调整承担责任。</p>
   </section>
 
   <section id="availability">
@@ -211,7 +220,7 @@
   <section id="law">
     <h2>十五、适用法律与争议解决</h2>
     <p>本条款的订立、效力、解释与争议解决适用中华人民共和国（不含冲突法规则）法律。因本条款产生的争议，双方应首先通过 <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a> 友好协商解决；协商不成的，运营者中国内地住所地有管辖权的人民法院具有非排他管辖权。</p>
-    <p><strong>消费者强制保护保留：</strong>如你是居住在欧洲经济区、英国、瑞士、澳大利亚、新西兰、日本、韩国、新加坡、巴西或其他赋予消费者强制性本地保护或管辖权的司法辖区的消费者，上述法律与管辖选择不剥夺你居住地法律赋予的强制性消费者保护权利与本地起诉权。</p>
+    <p data-region-only="global"><strong>消费者强制保护保留：</strong>如你是居住在欧洲经济区、英国、瑞士、澳大利亚、新西兰、日本、韩国、新加坡、巴西或其他赋予消费者强制性本地保护或管辖权的司法辖区的消费者，上述法律与管辖选择不剥夺你居住地法律赋予的强制性消费者保护权利与本地起诉权。</p>
     <p>下载、安装、使用或订阅 Narwal 即表示你已阅读并同意受本条款约束；如你不同意本条款，请勿安装、订阅或继续使用本服务。</p>
   </section>
 
@@ -233,18 +242,51 @@
   <section id="contact">
     <h2>十八、联系我们</h2>
     <ul>
-      <li><strong>运营者：</strong>张旭（个人开发者，中国内地）</li>
+      <li><strong>运营者：</strong>张旭（个人开发者）</li>
       <li><strong>法律与客服邮箱：</strong><a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a></li>
-      <li><strong>ICP 备案号：</strong><a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></li>
+      <li data-region-only="china"><strong>ICP 备案号：</strong><a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></li>
       <li><strong>公开技术支持：</strong><a href="https://github.com/ceasarXuu/narwal-dsh-remote/issues">GitHub Issues</a>（请勿公开发布隐私信息、配对密钥或 Narwal ID）</li>
     </ul>
     <p>你可随时在 Narwal App 的「设置 → 关于」、首次启动隐私弹窗以及订阅购买页底部查阅本服务条款。</p>
   </section>
 
   <footer>
-    Narwal · <a href="privacy.html">隐私政策</a> · <a href="terms.html">服务条款</a> · <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a><br>
-    运营者：张旭（个人开发者） · 备案号：<a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a>
+    Narwal · <a href="privacy.html">隐私政策</a> · <a href="terms.html">服务条款</a> · <a href="mailto:xuyutechnologies@outlook.com">xuyutechnologies@outlook.com</a><span data-region-only="china"><br>
+    运营者：张旭（个人开发者） · 备案号：<a href="https://beian.miit.gov.cn/">浙ICP备2026014812号-5A</a></span>
   </footer>
 </main>
+<script>
+(() => {
+  const html = document.documentElement;
+  const select = document.getElementById('region-select');
+  if (!select) return;
+  const valid = v => v === 'china' || v === 'global';
+  const params = new URLSearchParams(location.search);
+  const paramRegion = params.get('region');
+  const syncNav = r => {
+    document.querySelectorAll('nav.top a[href], footer a[href]').forEach(a => {
+      const raw = a.getAttribute('href') || '';
+      if (!raw.endsWith('.html') && !raw.includes('.html?')) return;
+      const base = raw.split('?')[0];
+      if (base.endsWith('index.html')) return;
+      a.setAttribute('href', `${base}?region=${r}`);
+    });
+  };
+  const apply = (r, pushUrl) => {
+    if (!valid(r)) return;
+    html.dataset.region = r;
+    select.value = r;
+    syncNav(r);
+    if (pushUrl) {
+      const next = new URL(location.href);
+      next.searchParams.set('region', r);
+      history.replaceState(null, '', next.toString());
+    }
+  };
+  if (valid(paramRegion)) apply(paramRegion, false);
+  else syncNav(html.dataset.region || select.value);
+  select.addEventListener('change', () => apply(select.value, true));
+})();
+</script>
 </body>
 </html>
