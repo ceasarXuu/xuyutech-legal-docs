@@ -1,6 +1,6 @@
 # Doumen Privacy Policy (iOS/iPadOS)
 
-Last Updated: December 10, 2026
+Last Updated: December 17, 2026
 Operator: ZhangXu (Chinese name: 张旭; brand name: Xuyu Tech)
 Contact: xuyutechnologies@outlook.com
 
@@ -48,11 +48,11 @@ Doumen offers an optional account sign-in and automatic registration feature. On
 - **Daily check-in and Bead jar records**: When you actively tap Check In, the server records your check-in date (UTC+8), consecutive check-in streak, Bead count earned, and jar color-mix entries solely to display and sync your Bead balance, historical jars, and check-in history inside the app.
 - **Necessary network information**: When your device requests a verification code, signs in, or manages your account, the account service receives the network request's IP address solely for transport, rate limiting, and anti-abuse protection.
 
-This information is used solely for account authentication, profile and check-in display, support troubleshooting, and account security. The optional account feature in v1.6.0 does **not** upload your local patterns, source images, making progress, or inventory to Doumen account servers.
+This information is used solely for account authentication, profile and check-in display, support troubleshooting, and account security. Automatic pattern grid and color-code recognition runs locally on your device; online requests during automatic recognition transmit only account/quota reservation, completion, and refund metadata to Doumen servers to check daily usage eligibility, without uploading image content. Except when you actively enable Same-Account Cross-Device Cloud Sync described below (which syncs only pattern data, inventory data, and making progress, without uploading source images) or actively tap "Feedback inaccurate" to submit recognition feedback (which uploads minimal necessary images/crops and recognition diagnostic data), the optional account does **not** upload your local patterns, source images, making progress, or inventory to Doumen account servers.
 
 ### Logged-In Device Information and Concurrency Management
 
-To secure your account and enforce the concurrent sign-in device limit (up to 3 devices per account), the account service records the following necessary information for each signed-in device:
+To secure your account and enforce the concurrent sign-in device limit (the number of devices that can be signed in concurrently depends on your membership tier and server configuration; by default, Free supports 1 device, Bean Pass supports 2 devices, and Annual Gold supports 3 devices, subject to the in-app display and live configuration), the account service records the following necessary information for each signed-in device:
 
 - **Device model or name** (falling back to a generic platform name if the OS restricts custom device names);
 - **Operating system platform and version** (iOS or Android and OS version);
@@ -68,13 +68,35 @@ You can view your active devices and sign out other devices at any time under Ac
 - **Immediate erasure and local data preservation**: Upon verified deletion, the Doumen account service **immediately and permanently deletes** your cloud account identity (email address and internal/public account IDs), nickname, built-in avatar selection, commemorative badge status, all daily check-in and Bead jar records, and all associated device session and pending verification records. Deleting your account does **not** delete, hide, or alter any patterns, making progress, folders, or inventory saved locally on your device; local data remains under your control.
 - **Retired public Account ID tombstone**: To ensure a deleted account's public Account ID (`DM-XXXX-XXXX`) is never reissued to another user, the server retains only a minimal, irreversible cryptographic hash of the retired public Account ID and its retirement timestamp, without plaintext IDs, email addresses, or other personal profile data. Routine encrypted database backups expire on their standard rotation schedule and are not used to restore deleted accounts.
 
-## 3. Optional iCloud Sync on iOS/iPadOS
+## 3. Optional Cross-Device Cloud Sync and iCloud Sync
 
-If you enable iCloud sync on iOS/iPadOS, project files, source assets, and sync metadata are stored in your iCloud account through Apple services. Doumen does not operate a separate project-sync server and does not receive your iCloud project content through this feature.
+### Same-Account Cross-Device Cloud Sync
+
+For accounts with the corresponding membership or entitlement, when you sign in to a Doumen Account and actively enable Same-Account Cross-Device Cloud Sync in the app, Doumen Cloud Sync syncs the pattern data, inventory data, and making progress you choose to sync across signed-in devices on the same Doumen Account and transmits it over HTTPS to the Doumen cloud sync service for cross-device sync and restoration. Same-Account Cross-Device Cloud Sync does not upload your source images. Same-Account Cross-Device Cloud Sync and Apple iCloud-based sync are mutually exclusive, and you choose one method yourself: if you choose Same-Account Cross-Device Cloud Sync, projects are not simultaneously written to iCloud; if you choose iCloud sync, data is not uploaded to the Doumen cloud sync service. After you disable cloud sync, the current device stops uploading and pulling; you can manage content in the cloud sync service through the in-app sync management features as prompted.
+
+### Optional iCloud Sync on iOS/iPadOS
+
+If you enable iCloud sync on iOS/iPadOS, project files, source assets, and sync metadata are stored in your iCloud account through Apple services. This method does not go through the Doumen cloud sync service, and Doumen does not receive your iCloud project content through this feature.
 
 After sync is disabled, the current device stops syncing. Data already stored in iCloud remains under your control through Doumen, device settings, or iCloud. Apple processes this data under its terms and privacy policy.
 
-## 4. Analytics
+## 4. Membership Purchase History and Transaction Records (StoreKit 2)
+
+When you purchase annual paid membership on iOS, restore purchases, check membership entitlement, or Apple sends a subscription status callback, Doumen collects and processes the transaction identifier (Transaction ID) and original transaction identifier, subscription status, and purchase history through Apple StoreKit 2 for App Functionality—specifically verifying annual membership entitlement, restoring purchases, syncing refund or revocation status, and anti-fraud. Doumen does not collect or store your full payment card details or Apple Account password.
+
+To calculate fair-use membership quotas and perform anti-fraud and operational analytics, when you sign in and use membership or online recognition features, the server processes feature-usage markers that do not include images or project content (such as real import, generation, editing, and making-session-start events) and bucketed active duration to produce membership daily-usage summary records. To meet financial reconciliation obligations, preserve refund and dispute evidence, and prevent abusive refunds and misuse, Doumen retains order and payment transaction records, agreement/terms version acceptance records, membership daily-usage summary status, and after-sales/refund decision records for at least 3 years. After you delete your Doumen Account, we archive these records in de-identified form solely for financial reconciliation, dispute evidence, and anti-abuse, and no longer use them for routine business display.
+
+Originals of verification materials submitted for minor-purchase review under the Doumen Membership Terms (iOS)—such as guardianship relationship proof and Apple purchase receipt screenshots—are excluded from the 3-year archive above, are used solely for that manual review, and are permanently deleted within 7 calendar days after the review concludes; we retain only the de-identified review conclusion and audit timestamps.
+
+## 5. Online Automatic Pattern Recognition and Voluntary Recognition Feedback
+
+Automatic pattern grid and color-code recognition (including V10 fully automatic recognition) runs locally on your device. If an automatic recognition requires network access, it transmits only metadata such as account/quota reservation, completion, and refund status over HTTPS to Doumen servers to check daily usage eligibility and daily quotas; these online requests do not upload your image content or recognition image data.
+
+Only when you actively tap "Feedback inaccurate" does Doumen upload over HTTPS the minimal necessary image content/crops and recognition diagnostic data required for that feedback to Doumen servers, solely to investigate and improve recognition accuracy. Apart from such voluntary feedback, Doumen does not upload recognition images or diagnostic data; Doumen does not use it for advertising or cross-app tracking.
+
+Online automatic recognition may be subject to reasonable personal-use daily quotas and rate limits (for example, a high allowance for paid members and an independent daily free allowance for Bean Pass users), as shown in the app and live configuration.
+
+## 6. Analytics
 
 Doumen enables Umeng (U-App) mobile analytics only after you agree. If you decline, Doumen exits and you can open it again to choose.
 
@@ -84,7 +106,7 @@ Umeng analytics is used to understand app launches, sessions, and feature usage 
 - Usage information: launch time, session duration, and feature events that do not include images, patterns, or project content;
 - Device and system information: device model, operating system version, language, time zone, disk, CPU, and battery information;
 - Network information: IP address, network status, and network service provider;
-- Device or installation identifiers: which may include IDFA, OpenUDID, GUID, or the Umeng device identifier.
+- Device or installation identifiers: which may include OpenUDID, GUID, or the Umeng device identifier (excluding IDFA used for cross-app tracking).
 
 Doumen does not upload your imported images, pattern content, project files, project names, or exported files through Umeng, and does not collect precise location or a list of installed apps through Umeng.
 
@@ -99,7 +121,15 @@ Doumen does not upload your imported images, pattern content, project files, pro
 
 We require third parties to protect your information in accordance with this policy and applicable law.
 
-## 5. Extracting Images from Share Links
+## 7. Advertising and Third-Party SDK (Pangle / GroMore)
+
+Doumen integrates the Pangle / GroMore advertising SDK (Ads-CN/BUAdSDK, provider: Beijing Jiliang Engine Network Technology Co., Ltd. / 北京巨量引擎网络技术有限公司, Pangle CN; [Privacy Policy](https://www.csjplatform.com/terms/gromoresdk-privacy)) in the iOS app to display splash ads to non-paying members and measure ad delivery. Doumen initializes the advertising SDK and requests ads only after you agree to this policy. Personalized ad recommendations are enabled by default (within the SDK's capabilities, without IDFA or cross-app tracking); you can turn off personalized ads at any time in the app's Settings, after which Doumen displays only non-personalized ads. Paid members are ad-free and do not see splash or other in-app advertising during the valid period.
+
+**Doumen does not collect IDFA and does not perform cross-app tracking**; NSPrivacyTracking is false in the app's privacy manifest. The advertising SDK may process device and system information, network information (such as IP address and network status), ad request, impression, click, and measurement data, and anonymous installation identifiers used for frequency control and anti-fraud as advertising data. This advertising data is not linked to information that identifies you and is not used for cross-app tracking.
+
+Non-paying members may see splash ads. You can manage personalized advertising preferences in the app's Settings; when disabled, Doumen requests only non-personalized ads.
+
+## 8. Extracting Images from Share Links
 
 When you choose to extract images from a share link, Doumen requests the linked content and downloads images directly from the source platform and its image services. Those services receive the link information needed for the request (which may include a share token), your IP address, and network information such as request headers, and process it under their own rules. Doumen does not relay these requests through developer-operated servers; pattern recognition and editing remain on device. Saving images to Photos depends on your selection and system permission.
 
@@ -107,16 +137,17 @@ When you choose to extract images from a share link, Doumen requests the linked 
 
 Versions of Doumen that support announcements request them from the announcement service, for example when refreshing on the home screen or returning to the foreground. The request includes the app version, release channel, operating system version, and device model; the server also receives the IP address needed for the network request.
 
-## 6. System Permissions
+## 9. System Permissions
 
 Doumen uses the following system features only when required for the related function:
 
 - System photo or file picker: choose images to process;
 - Photo-library add permission: save exported images to Photos;
-- File and sharing features: import, save, or share files; and
+- File and sharing features: import, save, or share files;
+- Notification permission (APNs, optional): only when you enable service, import, or export notifications, Doumen requests system notification permission and collects the APNs device token solely to deliver the corresponding notifications; push tokens are not IDFA and are not used for advertising or cross-app tracking. You can disable notification permission at any time in system settings; and
 - iCloud (iOS/iPadOS only): sync projects after you enable sync.
 
-## 7. Retention, Deletion, and Your Rights
+## 10. Retention, Deletion, and Your Rights
 
 You manage local projects on your device; diagnostic records and submitted reports follow the windows and retention periods above. Uninstalling Doumen usually removes data in the app sandbox. Content saved to Photos, Files, iCloud on iOS/iPadOS, or shared with others must be managed or deleted in those locations.
 
@@ -126,13 +157,15 @@ Support email is retained only as needed to respond, maintain necessary records,
 
 You can access, export, correct, or delete local data through Doumen and system features. You may also contact us to request access, correction, deletion, or other applicable privacy rights.
 
+This app's Apple privacy manifest (PrivacyInfo.xcprivacy) declares that it does not perform cross-app tracking (NSPrivacyTracking = false) and lists 11 possible collected data types: Device ID, Email Address, Customer Support, Other User Content, Browsing History, Product Interaction, Performance Data, Other Diagnostic Data, Purchase History, User ID, and Advertising Data. The specific purposes, contexts, and retention periods for each type are described in the corresponding sections of this policy.
+
 ### Children's Personal Information
 
 If a user is under 14, their parent or other guardian should read this policy with them and decide whether to consent before their personal information is processed. The relevant sections of this policy describe the purposes, methods, types, third parties, and specified retention periods for information processing. A guardian may use the contact email below to request access, correction, deletion, withdrawal of consent, or to make a complaint.
 
 Doumen does not request a date of birth or age and does not use age identification, age gates, or profiling of minors.
 
-## 8. Policy Updates and Contact
+## 11. Policy Updates and Contact
 
 If our information practices change materially, we will update this policy and seek consent again where required by law.
 
