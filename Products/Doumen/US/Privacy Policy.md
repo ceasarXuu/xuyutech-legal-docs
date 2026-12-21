@@ -1,6 +1,6 @@
 # Doumen Privacy Policy (iOS/iPadOS)
 
-Last Updated: December 17, 2026
+Last Updated: December 21, 2026
 Operator: ZhangXu (Chinese name: 张旭; brand name: Xuyu Tech)
 Contact: xuyutechnologies@outlook.com
 
@@ -123,11 +123,11 @@ We require third parties to protect your information in accordance with this pol
 
 ## 7. Advertising and Third-Party SDK (Pangle / GroMore)
 
-Doumen integrates the Pangle / GroMore advertising SDK (Ads-CN/BUAdSDK, provider: Beijing Jiliang Engine Network Technology Co., Ltd. / 北京巨量引擎网络技术有限公司, Pangle CN; [Privacy Policy](https://www.csjplatform.com/terms/gromoresdk-privacy)) in the iOS app to display splash ads to non-paying members and measure ad delivery. Doumen initializes the advertising SDK and requests ads only after you agree to this policy. Personalized ad recommendations are enabled by default (within the SDK's capabilities, without IDFA or cross-app tracking); you can turn off personalized ads at any time in the app's Settings, after which Doumen displays only non-personalized ads. Paid members are ad-free and do not see splash or other in-app advertising during the valid period.
+Doumen integrates the Pangle / GroMore advertising SDK (Ads-CN/BUAdSDK, provider: Beijing Jiliang Engine Network Technology Co., Ltd. / 北京巨量引擎网络技术有限公司, Pangle CN; [Privacy Policy](https://www.csjplatform.com/terms/gromoresdk-privacy)) in the iOS app to display splash ads to non-paying members and measure ad delivery. Doumen initializes the advertising SDK and requests ads only after you agree to this policy. Personalized ad recommendations are enabled by default; you can turn off personalized ads at any time in the app's Settings, after which Doumen displays only non-personalized ads. Paid members are ad-free and do not see splash or other in-app advertising during the valid period.
 
-**Doumen does not collect IDFA and does not perform cross-app tracking**; NSPrivacyTracking is false in the app's privacy manifest. The advertising SDK may process device and system information, network information (such as IP address and network status), ad request, impression, click, and measurement data, and anonymous installation identifiers used for frequency control and anti-fraud as advertising data. This advertising data is not linked to information that identifies you and is not used for cross-app tracking.
+**App Tracking Transparency (ATT) and IDFA**: Doumen integrates Apple's App Tracking Transparency (ATT) framework on iOS/iPadOS, and the app's privacy manifest sets `NSPrivacyTracking` to `true` (only Device ID / IDFA is used for third-party advertising tracking when authorized by you). Only when you are a non-paying user, have agreed to this policy, explicitly tap "Allow" in Apple's ATT prompt, and keep Personalized Ads enabled in the app's Settings will the Pangle / GroMore advertising SDK read IDFA for third-party ad delivery, personalized recommendations, and ad attribution. If you decline ATT, tracking is restricted by the OS, or you disable Personalized Ads in the app's Settings, Doumen blocks IDFA access for the advertising SDK and does not perform cross-app ad tracking. The advertising SDK may also process device and system information, network information (such as IP address and network status), ad request, impression, click, and measurement data, and anonymous installation identifiers used for frequency control and anti-fraud as advertising data. Doumen does not share your precise location, Wi-Fi BSSID, motion/shake sensor data, account profile, or local pattern content with the advertising SDK.
 
-Non-paying members may see splash ads. You can manage personalized advertising preferences in the app's Settings; when disabled, Doumen requests only non-personalized ads.
+Non-paying members may see splash ads. You can manage personalized advertising preferences at any time in the app's Settings, or adjust or revoke tracking permission in iOS Settings → Privacy & Security → Tracking.
 
 ## 8. Extracting Images from Share Links
 
@@ -144,7 +144,8 @@ Doumen uses the following system features only when required for the related fun
 - System photo or file picker: choose images to process;
 - Photo-library add permission: save exported images to Photos;
 - File and sharing features: import, save, or share files;
-- Notification permission (APNs, optional): only when you enable service, import, or export notifications, Doumen requests system notification permission and collects the APNs device token solely to deliver the corresponding notifications; push tokens are not IDFA and are not used for advertising or cross-app tracking. You can disable notification permission at any time in system settings; and
+- Notification permission (APNs, optional): only when you enable service, import, or export notifications, Doumen requests system notification permission and collects the APNs device token solely to deliver the corresponding notifications; push tokens are not IDFA and are not used for advertising or cross-app tracking. You can disable notification permission at any time in system settings;
+- App Tracking Transparency (ATT, optional): only after you agree to this policy, non-paying users may see Apple's system tracking prompt asking whether to allow reading the device advertising identifier (IDFA) for third-party ad recommendations and attribution while Personalized Ads is enabled; declining does not affect any app features, and you can adjust or revoke permission at any time in iOS Settings → Privacy & Security → Tracking or in the app's Settings → Personalized Ads; and
 - iCloud (iOS/iPadOS only): sync projects after you enable sync.
 
 ## 10. Retention, Deletion, and Your Rights
@@ -157,7 +158,7 @@ Support email is retained only as needed to respond, maintain necessary records,
 
 You can access, export, correct, or delete local data through Doumen and system features. You may also contact us to request access, correction, deletion, or other applicable privacy rights.
 
-This app's Apple privacy manifest (PrivacyInfo.xcprivacy) declares that it does not perform cross-app tracking (NSPrivacyTracking = false) and lists 11 possible collected data types: Device ID, Email Address, Customer Support, Other User Content, Browsing History, Product Interaction, Performance Data, Other Diagnostic Data, Purchase History, User ID, and Advertising Data. The specific purposes, contexts, and retention periods for each type are described in the corresponding sections of this policy.
+This app's Apple privacy manifest (PrivacyInfo.xcprivacy) declares support for collecting Device ID (IDFA) for third-party advertising tracking only when explicitly authorized via Apple ATT with Personalized Ads enabled (NSPrivacyTracking = true; only Device ID involves tracking when authorized, and the other 10 data types are not used for cross-app tracking) and lists 11 possible collected data types: Device ID, Email Address, Customer Support, Other User Content, Browsing History, Product Interaction, Performance Data, Other Diagnostic Data, Purchase History, User ID, and Advertising Data. The specific purposes, contexts, and retention periods for each type are described in the corresponding sections of this policy.
 
 ### Children's Personal Information
 
