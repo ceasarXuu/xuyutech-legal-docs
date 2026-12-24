@@ -7,6 +7,7 @@ Welcome to the Xuyutech Legal Documents repository. This centralized hub stores 
 ## Quick Navigation
 
 - [Narwal Legal Center](Products/Narwal/)
+- [Patly Legal Center](Products/Patly/)
 - [Doumen Legal Center](Products/Doumen/)
 - [SubSnap Legal Center](Products/SubSnap/)
 - [Privacy Policies](#privacy-policies)
